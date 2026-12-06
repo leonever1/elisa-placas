@@ -1,0 +1,1896 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoja de trabajo ELISA</title>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/placa-elisa-v1.ico">
+<style>
+:root{color-scheme:light;--ink:#162f39;--muted:#475f68;--line:#c9d8d9;--teal:#006e69;--dark:#13363d;--bg:#eff4f4;--pale:#e1f3ee;--blue:#205979;--gold:#806019;--red:#9c352f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.42 "Segoe UI",system-ui,sans-serif}
+header{background:var(--dark);color:white}.wrap{max-width:1510px;margin:auto;padding:0 clamp(16px,3vw,48px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}.brand,.btnrow,.chips,.summary,.kitlabel,.titleline,.sectiontitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.01em}.brand small{font-weight:400;color:#cee0df;font-size:.85rem}.brand b{border-right:1px solid #547278;padding-right:14px}.mark{display:grid;grid-template-columns:repeat(3,5px);gap:3px;align-content:center}.mark i{width:5px;height:5px;border-radius:2px;background:#7bdfc1}.mark i:nth-child(3n){opacity:.55}.headlink{background:none;color:#dff4ee;border:1px solid #63818a;font-size:.85rem;padding:6px 10px}
+main{padding-bottom:36px!important}.titleline{justify-content:space-between;margin:27px 0 20px}.titleline p,.sectiontitle p{margin:3px 0 0;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.05em}h2{font-size:1.18rem;letter-spacing:-.025em}h3{font-size:1rem}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:8px 13px;cursor:pointer;font-size:.92rem;font-weight:600}button:hover{filter:brightness(.965)}button:disabled{opacity:.56;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #158caa;outline-offset:2px}.primary{background:var(--teal);border-color:var(--teal);color:white}.softbtn{background:#e6f3ee;color:#005e55;border-color:#b4d8cc}.full{width:100%}
+.kitbar,.card{background:#fff;border:1px solid var(--line);border-radius:13px}.kitbar{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.seg{display:flex;gap:4px;padding:3px;background:#edf2f2;border-radius:9px}.seg button{border:1px solid transparent;background:transparent;color:#52666b}.seg button[aria-pressed=true]{background:white;color:var(--teal);border-color:#bed0cf;box-shadow:0 1px 2px #183a3015}.kittag{color:var(--muted);font-size:.9rem}.layout{display:grid;grid-template-columns:minmax(258px,310px) minmax(0,1fr);gap:16px;align-items:start}.column{display:grid;gap:16px;min-width:0}.card{padding:19px}.cardhead{margin-bottom:14px}.help,.secondary{font-size:.87rem;color:var(--muted);line-height:1.45}.help{margin:6px 0 10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.87rem;font-weight:600;color:#334e57;min-width:0}input,textarea,select{font-size:.96rem;background:white;color:var(--ink);border:1px solid #aebfc2;border-radius:6px;padding:8px 9px;min-width:0;width:100%}input:focus,textarea:focus,select:focus{outline:2px solid #4b9f98;outline-offset:1px}textarea{resize:vertical}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23385057'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 8px center;padding-right:29px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}.divider{height:1px;background:var(--line);margin:15px 0}details>summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--teal)}details[open]>summary{margin-bottom:10px}.sectiontitle{justify-content:space-between;margin-bottom:14px}.sectiontitle .secondary{font-size:.86rem}.tag{border-radius:20px;background:#edf2f2;color:#42575d;padding:4px 10px;font-size:.82rem;font-weight:600}.tag.good,.good{color:#00654e;background:#dbf1e6}.tag.bad,.bad{color:#902d27;background:#fce5e0}.tag.warn,.warn{color:#7a4a0b;background:#fff0cc}.chips{gap:12px;color:var(--muted);font-size:.83rem;margin-top:12px}.key{display:inline-flex;align-items:center;gap:5px}.key i{display:inline-block;width:11px;height:11px;border:1px solid #a4b6b7;border-radius:3px}.well.cn,.pplate .cn{background:#e2effa;border-color:#b6cee3;color:#245675}.well.cp,.pplate .cp{background:#f8e7eb;border-color:#e4bec7;color:#7f3549}.well.cc,.pplate .cc{background:#f6edce;border-color:#ddcc97;color:#765a15}.well.plain{background:#fff;border-color:#b7c3c5;color:#34434a}.wellgrid{overflow-x:auto;padding:2px 2px 5px}.plate{width:100%;border-spacing:3px;table-layout:fixed;min-width:505px}.plate th{font-size:.81rem;font-weight:650;color:#576b71;text-align:center}.plate thead th{height:23px}.plate th:first-child{width:21px}.plate td{padding:0}.well{width:100%;padding:0 2px;height:39px;display:grid;align-content:center;border-radius:6px;border:1px solid #d5e0e1;background:#f3f6f6;font-size:.83rem;font-weight:650;line-height:1.12;color:#9caeb0}.well span,.well small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.well small{font-size:.7rem;font-weight:450}.well:hover{outline:2px solid #71a9a2}.well:focus-visible{outline-offset:0}.plateActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.plateActions button{font-size:.86rem}.summary{align-items:stretch;gap:9px;margin-top:13px}.metric{padding:9px 12px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:135px}.metric span{display:block;font-size:.81rem;color:var(--muted)}.metric strong{display:block;font-size:1.05rem;margin-top:2px}.smallrule{font-size:.87rem;color:var(--muted);margin-top:11px}.tablewrap{overflow-x:auto}.list{width:100%;border-collapse:collapse;font-size:.88rem}.list th,.list td{text-align:left;padding:8px;border-bottom:1px solid #dce5e6}.list th{color:var(--muted);font-size:.83rem;background:#f2f6f5}.list td:last-child{min-width:120px}.list .pill{display:inline-block;padding:2px 7px;border-radius:4px}.linkbtn{padding:0;background:none;border:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.dialog{border:1px solid var(--line);border-radius:13px;padding:0;max-width:min(94vw,520px);width:100%;color:var(--ink);box-shadow:0 16px 80px #142d3538}.dialog::backdrop{background:#19303766}.dialog form{padding:22px}.dialog .help{margin-top:9px}.dialog .btnrow{justify-content:flex-end;margin-top:17px}.dialog .fields{margin-top:12px}.error{color:var(--red);font-size:.88rem;margin:8px 0}.notice{margin-top:9px;font-size:.87rem;color:var(--teal)}.empty{padding:13px 0;color:var(--muted);font-size:.9rem}.foot{font-size:.83rem;color:var(--muted);margin:18px 0 0}.printsheet{display:none}.hidden,[hidden]{display:none!important}.plainrules p{margin:7px 0;font-size:.88rem}.dangerbtn{color:var(--red)}.iohint{margin-top:8px}
+.labLogo{display:block;width:42px;height:42px;object-fit:contain;background:white;border-radius:50%}.assayGuide{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}.assayGuide h3{font-size:1.05rem;margin:0 0 6px}.assayFormula{margin:0 0 12px;color:#265955;font-weight:600;overflow-wrap:anywhere}.decisionRanges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:7px}.decisionRanges div{border-radius:7px;padding:9px 11px}.decisionRanges strong,.decisionRanges span{display:block}.decisionRanges span{font-size:.83rem;margin-top:2px}.decisionDetail{margin:9px 0 0;font-size:.85rem;color:var(--muted)}.calculation{background:#f4f8f7;border:1px solid #d4e4df;border-radius:8px;margin-top:13px;padding:11px 13px}.calculation label{max-width:24rem}.calculation p{font-size:.91rem;margin:7px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.calculation .pill{display:inline-block}.qcLimits{margin:8px 0 0;color:var(--muted);font-size:.86rem}
+@media(min-width:1550px){.well{height:45px}}@media(max-width:950px){.layout{grid-template-columns:245px minmax(0,1fr)}.card{padding:15px}.brand small{display:none}.plate{min-width:490px}}@media(max-width:780px){.layout{display:flex;flex-direction:column}.column{width:100%}.titleline{margin:19px 0 15px}.kitbar{padding:12px}.fields{grid-template-columns:1fr 1fr}.brand small{display:none}.well{height:37px}.headlink{font-size:.8rem}}
+.kitShelf,.kitDialogTop,.kitShelfActions,.kitDocTools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.kitShelf{background:#f4f9f8;border:1px solid #c6dbd6;border-radius:11px;padding:15px 18px;margin:12px 0 17px}.kitShelf h2,.kitDialog h3,.kitDialog h2{margin:0}.kitShelf p,.kitDialogTop p{margin:4px 0 0}.kitShelfActions{justify-content:flex-start}.kitShelfActions select{width:auto;max-width:min(350px,84vw)}.visKit{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.kitStatus{width:100%;font-size:.86rem;color:#51432a}.kitStatus:empty,.kitProgress:empty,.kitWarnings:empty{display:none}.kitDialog{width:min(880px,95vw);max-width:95vw;max-height:92vh}.kitDialogBody{padding:clamp(15px,3vw,26px)}.kitDialog fieldset,.kitDetails{margin:16px 0;border:1px solid #d4dfdc;border-radius:8px;padding:12px 14px}.kitDialog legend{font-weight:bold;color:#275a53}.kitFileGrid,.kitReviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kitReviewGrid{margin-top:10px}.kitReviewGrid img{width:100%;max-height:55vh;object-fit:contain;background:#edf1f0}.kitDialog label{margin:7px 0}.kitPageOrder{padding-left:27px}.kitPageOrder li{margin:5px 0;overflow-wrap:anywhere}.kitMini{padding:3px 8px;margin:3px;font-size:.82rem}.kitProgress{padding:9px 12px;background:#edf6f3;color:#17564b}.kitWarnings{white-space:pre-wrap;line-height:1.4;background:#fff5df;color:#705222;padding:10px}.kitControlRow,.kitStepHead{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.kitControlRow label,.kitStepHead label{flex:1;min-width:65px}.kitStep{margin:12px 0;padding:8px 12px;border-left:3px solid #8cb6aa;background:#f3f8f6}.kitStepHead label:first-child{flex:4}.kitDocTools{justify-content:flex-start}.kitDocTools select{min-width:190px}.kitLink{color:#17635b;text-decoration:underline;font-weight:600}.kitDialog iframe{display:block;border:1px solid #c9d7d4;border-radius:6px;width:100%;height:60vh}.kitPageOrder li span{margin-right:9px}.kitDialog input[type=file]{font-size:.87rem}.kitDetails summary{font-size:.95rem}.kitDetails textarea{line-height:1.45}.kitNote{margin:7px 0}.kitDialog .error:empty{display:none}@media(max-width:650px){.kitFileGrid,.kitReviewGrid{grid-template-columns:1fr}.kitReviewGrid img{max-height:30vh}.kitShelfActions{width:100%}}
+@page{
+  size:A4 landscape;margin:7mm;
+  @bottom-right{content:"Página " counter(page) " de " counter(pages);font:6.8pt Arial,Helvetica,sans-serif;color:#435d61}
+}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{margin:0!important;padding:0!important;background:#fff!important;color:#172d35;font-family:Arial,Helvetica,sans-serif}
+  header,main,dialog{display:none!important}body:has(dialog[open]){overflow:visible}
+  .printsheet{display:block;font-size:8.1pt;line-height:1.12;color:#172d35;--print-grid:#526971}
+  .printsheet table{width:100%;table-layout:fixed;border-collapse:collapse}
+  .printsheet th,.printsheet td{box-sizing:border-box;overflow-wrap:anywhere;vertical-align:middle}
+  .printsheet .phead{border-top:.85mm solid #185750;border-bottom:.30mm solid #185750}
+  .phead th,.phead td{padding:.65mm 1.7mm;text-align:left}
+  .phead .office{width:12%;text-align:center;vertical-align:middle;border-right:.3mm solid #93ada9;background:white}
+  .phead .office img{display:block;height:15mm;width:auto;margin:0 auto}
+  .phead .formLabel{padding-top:1.3mm;padding-bottom:0;font-size:7.5pt;font-weight:normal;color:#41665f}
+  .phead .formTitle{padding-top:0;padding-bottom:1.2mm;font-size:14pt;line-height:1.1;color:#173f3b}
+  .phead .doc{width:22%;vertical-align:middle;font-size:7.3pt;border-left:.25mm solid #b6c7c4}
+  .pmeta{margin-top:1.7mm}.pmeta th,.pmeta td{border:.23mm solid #a4b5b5;padding:.7mm .85mm}
+  .pmeta th{width:9%;background:#edf2f2;text-align:left;font-size:7.2pt;color:#324c51}
+  .pmeta td{width:16%;font-size:7.8pt}
+  .printsheet .pplate{margin-top:1.8mm;border-collapse:separate;border-spacing:0;border-top:.30mm solid var(--print-grid);border-left:.30mm solid var(--print-grid)}
+  .printsheet .pplate th,.printsheet .pplate td{border:0;border-right:.30mm solid var(--print-grid);border-bottom:.30mm solid var(--print-grid);background-clip:padding-box}
+  .pplate th{height:5mm;padding:.4mm;font-size:8.2pt;font-weight:700;text-align:center;color:#193f44;background:#e0ebea}
+  .pplate th:first-child{width:5.5mm}
+  .printsheet .pplate td{height:12.9mm;padding:.55mm .70mm;vertical-align:top;font-size:7.0pt;line-height:1.09;font-variant-numeric:tabular-nums;color:#1c3036}
+  .printsheet .pplate td.cp{background-color:#fae9ec}.printsheet .pplate td.cn{background-color:#e7f1fa}.printsheet .pplate td.cc{background-color:#fbf1d5}
+  .pplate td b{display:block;min-height:3mm;font-size:8pt;line-height:1.06;font-weight:700;overflow-wrap:anywhere}
+  .pplate td b.longcode{font-size:6.4pt;line-height:1.02;word-break:break-all}
+  .printsheet .pplate td .repeatLabel{font-size:6.1pt;line-height:1.06}
+  .pplate td span{display:block}.pplate td .odband{margin-top:.38mm;padding-top:.34mm;border-top:.18mm solid #9caead}
+  .pplate td .presult{margin-top:.4mm;font-weight:700;color:#143d37}
+  .pplate td .pindex{margin-top:.1mm;font-size:6.7pt;color:#354d51}
+  .pplate td .odblank{font-size:6.4pt;color:#526469}
+  .pstrip .igmThresholds{display:block;margin-bottom:.55mm;font-size:10.5pt;font-weight:700;line-height:1.12;color:#133f3b}
+  .pstrip{margin-top:1.2mm;padding:.7mm 1.15mm;background:#f2f6f5;border-left:.6mm solid #628d84;font-size:7.0pt;line-height:1.15}
+  .pfoot{margin-top:1.5mm}.pfoot td{height:8mm;padding:.75mm 1mm;vertical-align:top;border:.23mm solid #95aaa9;font-size:7.4pt}
+  .pfoot b{display:block;font-size:6.8pt;color:#365753;margin-bottom:.55mm}
+  .printsheet .warn,.printsheet .bad{font-weight:bold}
+  .phead,.pmeta,.pplate,.pstrip,.pfoot,.pplate tr{break-inside:avoid}
+}
+.controlRow{display:grid;grid-template-columns:1.6fr .9fr 1fr;gap:8px}#posfields fieldset{margin:9px 0;border:1px solid var(--line);border-radius:8px}#posfields legend{font-size:.86rem;font-weight:bold;color:var(--teal)}.scanDialog{width:880px;max-width:min(94vw,880px);max-height:90vh}.scanDialog .group{margin:13px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.scanImg{width:100%;max-height:30vh;object-fit:contain;display:block;background:#f2f5f5;cursor:zoom-in}.scanImg.zoom{max-height:none}.scanDialog .tablewrap{max-height:35vh}.scanDialog .list th{position:sticky;top:0}.scanDialog .list td{padding:3px;min-width:0}.scanDialog .list input:not([type=checkbox]){min-width:62px;padding:4px}.scanDialog input[type=checkbox]{width:18px;height:18px}.scanDialog .list td:first-child{width:40px}.scanDialog .list td:nth-child(2){width:72px}.scanDialog .list td:nth-child(4){width:100px}.scanDialog .list td:last-child{font-size:.8rem;color:var(--muted);min-width:95px}.scanDialog img[hidden]{display:none}#scanStatus{font-weight:600}#scanRaw{white-space:pre-wrap;overflow:auto;max-height:130px}.scanDialog .btnrow{flex-wrap:wrap}#scanGuide{font-size:.86rem}#scanAlign{touch-action:manipulation}.scanDialog .reviewline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0}@media(max-width:650px){.scanDialog .group{grid-template-columns:1fr}.scanDialog form{padding:12px}.scanDialog .list{min-width:500px}}
+.wellColors{margin:15px 0 12px;border:1px solid var(--line);border-radius:8px;padding:9px 11px}.wellColors legend{padding:0 4px;font-weight:600;font-size:.9rem;color:var(--ink)}.colorOptions,.colorStatus{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.colorOptions button{display:inline-flex;align-items:center;gap:6px;padding:6px 9px}.colorOptions button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0}.colorStatus{justify-content:space-between;margin:10px 0 0;color:var(--muted);font-size:.84rem}.colorStatus button{font-size:.84rem}.chips .key i,.colorOptions i{display:inline-block;width:10px;height:10px;border:0;flex-shrink:0}.mark-cp{border-radius:50%!important;background:#aa4564}.mark-cn{border-radius:0!important;background:#336b96}.mark-cc{border-radius:0!important;background:#997216;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.scanThumb{width:88px;max-height:40px;object-fit:contain;display:block;background:white}.scanDialog .list td:nth-child(5){min-width:88px}.scanDialog .list td:last-child{max-width:180px}.scanDialog tr[data-uncertain="yes"] td:last-child{color:#865207}
+.reviewOnly{display:flex;flex-direction:row;align-items:center;gap:7px;font-weight:500;font-size:.88rem}.scanDialog .list td:nth-child(2){min-width:55px}.scanDialog #scanForm>.btnrow{position:sticky;bottom:0;background:white;margin:10px -4px -4px;padding:7px 4px 4px;border-top:1px solid var(--line)}
+#scanReview.reviewDual>.tablewrap,#scanReview.reviewDual>#scanAdd{display:none}#dualPane{margin:.4rem 0}#dualPane>label{max-width:25rem;margin-bottom:.7rem}#dualPane td{min-width:0}#dualPane .list td:nth-child(6) input{min-width:74px}#dualPane .list th[scope=row]{position:static}#dualPane .list td:last-child{min-width:110px}#dualPane .scanThumb{width:92px;max-height:54px}#dualPane output{font-variant-numeric:tabular-nums}
+.repeatLabel{display:block;color:#604a14;font-size:.78em;font-weight:600;line-height:1.2}.pplate .repeatLabel{font-size:6pt}.scanDialog #applyHint{margin-right:auto;align-self:center;font-size:.84rem}.scanDialog [data-dest]{width:5.1em}.scanDialog .sourceWell{display:block;font-size:.75rem}.scanDialog #dualPane [data-dual-id]{min-width:5rem}
+@media print{
+  .printsheet .pplate{break-inside:auto}.pplate thead{display:table-header-group}
+  .printsheet .pplate.dense td{padding:.38mm .55mm;font-size:6.6pt;line-height:1.02}
+  .printsheet .pplate.dense td b{font-size:7.2pt;line-height:1.04;min-height:2.8mm}
+  .printsheet .pplate.dense td b.longcode{font-size:6.15pt;line-height:1.03;letter-spacing:-.24pt}
+  .printsheet .pplate.dense .repeatLabel{font-size:6.1pt;line-height:1}
+  .printsheet .pplate.dense .pindex{font-size:6.2pt;line-height:1.02}
+  .printsheet .pplate.dense .presult{line-height:1.02;margin-top:.15mm}
+  .printsheet .pplate.dense .odband{margin-top:.18mm;padding-top:.18mm}
+}
+.captureShelf{background:#f3f9f8;border:1px solid #c6d9d5;border-radius:11px;padding:12px 16px;margin:0 0 16px}.captureTop,.capRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.captureShelf h2{font-size:1.05rem}.captureShelf .error:empty{display:none}.captureTop p,.capRow small{font-size:.88rem;color:#46615e}.capRow{border-top:1px solid #cbdad7;padding:9px 0}.capRow small{display:block}.capRow .ready{color:#006b65}.capBody{padding:22px;text-align:center}.capBody p{margin-top:9px}.capBody .btnrow{justify-content:center}.capQR{width:180px;height:180px;display:block;margin:12px auto}.batchBottom{margin-top:18px}.batchBottom .help{margin-top:12px}.captureShelf [hidden]{display:none!important}.captureShelf details{margin-top:8px}.captureShelf #captureRows:not([hidden]){margin-top:12px}
+[hidden]{display:none!important}
+.runControls{font-size:.86rem;margin:0 0 8px;color:#36585c}
+.wellEditor{padding:12px 16px;background:#f1f8f7;border:1px solid #9dc7c1;border-radius:8px;text-align:left}
+.quickInput{width:100%;min-width:0;height:39px;text-align:center;padding:0 2px;font-size:.87rem;font-weight:650;border:2px solid var(--teal);border-radius:6px;color:var(--ink)}.quickInput:focus{outline:none}
+#quickMenu{position:fixed;z-index:8;padding:8px;background:white;border:1px solid #9dc7c1;border-radius:8px;box-shadow:0 4px 14px #24484226;max-width:calc(100vw - 12px)}.quickChoices{display:flex;gap:4px;flex-wrap:wrap}.quickChoices button{font-size:.87rem;padding:6px 8px;min-height:32px}.quickChoices [data-quick-kind="CN"]{background:#e2effa;color:#245675}.quickChoices [data-quick-kind="CP"]{background:#f8e7eb;color:#7f3549}.quickChoices [data-quick-kind="CC"]{background:#f6edce;color:#765a15}#quickDetails{font-size:.8rem;margin:7px 2px 0}#quickError{max-width:260px;margin:6px 2px 0}
+@media print{#quickMenu{display:none!important}}
+.wellEditor{margin:3px 0 6px;color:var(--ink)}.wellEditor h2{font-size:1rem}.wellEditor .help{margin:3px 0 9px}.wellEditor .fields{grid-template-columns:repeat(3,minmax(0,1fr))}.wellEditor .wellColors{margin:8px 0}.wellEditor .error:empty{display:none}.wellEditor .btnrow{margin-top:8px}.well[aria-expanded=true]{outline:2px solid var(--teal);outline-offset:-2px}.wellEditRow td{vertical-align:top}
+@media(max-width:650px){.wellEditor{position:sticky;left:0;width:min(100%,calc(100vw - 58px));padding:10px}.wellEditor .fields{grid-template-columns:1fr 1fr}.wellEditor .fields>label:first-child{grid-column:1/-1}}
+.extGuide ol{padding-left:1.35rem;margin:1rem 0}.extGuide li{padding-left:.2rem;margin:.65rem 0}.extGuide code{user-select:all}.extGuide .extDownload{display:inline-block;background:var(--teal);color:white;border-radius:7px;padding:9px 14px;text-decoration:none;font-weight:650}.extGuide .extDownload:focus-visible{outline:3px solid #237de0;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><img id="labLogo" alt="Placas ELISA" class="labLogo"><small>Hoja de trabajo ELISA</small></div><div class="btnrow"><button type="button" class="headlink" id="openExtension">Extensión de Chrome</button><button class="headlink" id="offline">Descargar aplicativo</button></div></div></header>
+<main class="wrap">
+<div class="titleline"><div><h1 id="sheetTitle">Hoja de trabajo ELISA</h1><p>Metaxénicas y zoonosis</p></div><div class="btnrow"><button id="save">Guardar ficha editable</button><button class="primary" id="print">Imprimir / PDF</button></div></div>
+<div class="kitbar"><div class="kitlabel"><strong>Ensayo</strong><div class="seg" aria-label="Seleccionar ensayo"><button data-kit="ns1">Antígeno NS1</button><button data-kit="igm">Captura IgM</button></div></div><span id="kitinfo" class="kittag"></span></div>
+<section class="captureShelf" aria-labelledby="capTitle"><div class="captureTop"><div><h2 id="capTitle">Capturas del celular</h2><p class="secondary" id="capState" role="status">Fotos del lector enviadas desde el celular.</p></div><div class="btnrow"><button id="capInbox" type="button" aria-expanded="false" aria-controls="captureRows">Ver bandeja</button><button type="button" id="capPair">Vincular celular</button></div></div><div id="captureRows" hidden></div><p class="notice capActionsNote" id="capNote" role="status"></p><p class="error" id="capError" role="alert"></p></section>
+<div class="layout">
+<aside class="column">
+<section class="card"><h2 class="cardhead">Datos de la corrida</h2><div class="fields" id="mainfields"></div><div class="divider"></div><details><summary>Área, formulario y firmas</summary><div class="fields" id="morefields"></div></details><div id="expnotice" class="error" role="status"></div>
+<button class="linkbtn" id="openSavedRun" type="button">Abrir ficha guardada</button><input id="savedRunFile" type="file" accept=".html,text/html" hidden><p id="openSavedStatus" role="status" class="notice"></p></section>
+
+<section class="card"><details><summary>Referencia del ensayo</summary><div class="plainrules" id="rules"></div></details></section>
+</aside>
+<div class="column">
+<section class="card"><div class="sectiontitle"><div><h2>Mapa de placa</h2><p class="secondary">Haz clic en una casilla y escribe el código o elige «Muestra normal».</p></div><span class="tag" id="occupancy"></span></div>
+<div class="runControls" id="controlSummary"></div>
+<div id="quickMenu" role="group" aria-label="Cambiar el pocillo" hidden>
+  <div class="quickChoices"><button type="button" data-quick-kind="">Muestra normal</button><button type="button" data-quick-kind="CN">CN</button><button type="button" data-quick-kind="CP">CP</button><button type="button" data-quick-kind="CC">Co</button><button type="button" data-quick-kind="CI" title="Control interno">CI</button></div>
+  <button type="button" class="linkbtn" id="quickDetails">Editar DO, color y detalles</button>
+  <p id="quickError" class="error" role="alert" hidden></p>
+</div>
+<div class="wellgrid"><table class="plate" id="plate" aria-label="Mapa de placa de 96 pocillos"></table></div>
+<div id="wellParking"><section id="wellDialog" class="wellEditor" aria-labelledby="welltitle" hidden><form id="wellForm"><h2 id="welltitle"></h2><p class="help" id="wellhelp"></p><div class="fields"><label>Uso del pocillo<select id="wellType"><option value="">Muestra / libre</option><option value="CN">Control negativo (CN)</option><option value="CP">Control positivo (CP)</option><option value="CC">Control de corte (Co)</option><option value="CI">Control interno (CI)</option><option value="OT">Otro control</option></select></label><label><span id="wellCodeCaption">Código de muestra</span><input id="wellcode" maxlength="32" autocomplete="off"></label><label>Densidad óptica (DO)<input id="wellod" inputmode="decimal" autocomplete="off" placeholder="Ej. 0,245"></label><label class="wide" id="manualResultRow" hidden>Resultado revisado según inserto<select id="manualResult"><option value="">Pendiente de revisión</option><option>Negativo</option><option>Positivo</option><option>Dudoso</option><option>No reactiva</option><option>Reactiva</option><option>Indeterminado</option></select></label></div><div id="wellBands" class="help" hidden></div><fieldset id="wellColors" class="wellColors"><legend>Color del pocillo</legend><div class="colorOptions"><button type="button" data-well-color="cp" aria-pressed="false"><i class="mark-cp" aria-hidden="true"></i>Rosa</button><button type="button" data-well-color="cn" aria-pressed="false"><i class="mark-cn" aria-hidden="true"></i>Azul</button><button type="button" data-well-color="cc" aria-pressed="false"><i class="mark-cc" aria-hidden="true"></i>Amarillo</button></div><div class="colorStatus"><span id="wellColorStatus" aria-live="polite"></span><button type="button" class="linkbtn" id="wellColorAuto">Usar color automático</button></div></fieldset><button class="linkbtn" type="button" id="wellMove">Reubicar varios controles</button><p id="wellerr" class="error" role="alert"></p><div class="btnrow"><button type="button" id="wellCancel">Cancelar</button><button class="primary">Guardar pocillo</button></div></form></section></div>
+<div class="chips" aria-label="Marcas de los pocillos"><span class="key"><i class="mark-cp" aria-hidden="true"></i>Rosa</span><span class="key"><i class="mark-cn" aria-hidden="true"></i>Azul</span><span class="key"><i class="mark-cc" aria-hidden="true"></i>Amarillo</span></div>
+<div class="plateActions"><button class="primary" type="button" id="uploadImage">Subir imagen</button><input id="scanFile" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden><button id="readings">Cargar lecturas</button><button id="positions">Editar controles</button><button id="reset">Nueva ficha</button></div>
+<section class="assayGuide" aria-labelledby="guideTitle"><h3 id="guideTitle">Cómo se interpreta el resultado</h3><p class="assayFormula" id="guideFormula"></p><div class="decisionRanges" id="guideRanges"></div><p class="decisionDetail" id="guideNext"></p>
+<div class="calculation"><label id="sampleChoice" hidden>Ver cálculo del pocillo<select id="calcWell"></select></label><div id="calcTrace" aria-live="polite"></div></div></section></section>
+<section class="card"><div class="sectiontitle"><h2>Control de calidad</h2><span class="tag" id="qcstatus"></span></div><div class="summary" id="metrics"></div><p class="qcLimits" id="qcLimits"></p><p class="smallrule" id="qcinfo"></p><p class="smallrule" id="internalReadings" hidden></p></section>
+<section class="card"><div class="sectiontitle"><h2>Resultados de las muestras</h2><span class="secondary" id="samplecount"></span></div><div id="resultlist" class="tablewrap"></div></section>
+</div></div>
+<section class="card batchBottom"><details><summary>Distribuir muestras</summary><div class="help">Pega un código por línea. Se asignan primero a las lecturas sin código, en orden de columna. Para indicar posiciones exactas, pega dos columnas de Excel: pocillo y código.</div><label for="codes">Códigos de muestra</label><textarea id="codes" rows="4" placeholder="Ej. AQP-001&#10;AQP-002"></textarea><button class="softbtn full" id="assign">Distribuir en la placa</button><div class="notice" id="batchmsg" role="status"></div></details></section>
+<section class="kitShelf" aria-labelledby="kitShelfTitle">
+ <div><h2 id="kitShelfTitle">Kits e insertos</h2><p class="secondary">Fichas, documentos y flujogramas por kit y lote.</p></div>
+ <div class="kitShelfActions"><label for="kitCatalog" class="visKit">Kits registrados</label><select id="kitCatalog"><option value="">Kits registrados</option></select><button id="kitDocs" type="button" hidden>Ver documentos</button><button class="primary" id="registerKit" type="button">Registrar kit</button></div>
+ <p id="kitCatalogStatus" role="status" class="kitStatus"></p>
+</section>
+<p class="foot">La ficha se edita en esta ventana. Usa «Guardar ficha editable» antes de cerrar para conservar los códigos y las lecturas. Puedes imprimirla con las casillas en blanco o con los resultados.</p>
+</main>
+<section class="printsheet" id="paper" aria-label="Ficha para impresión"></section>
+<dialog id="capLink" class="dialog" aria-labelledby="capLinkTitle"><div class="capBody"><h2 id="capLinkTitle">Vincular tu celular</h2><p>En una instalación con dirección HTTPS, escanea el código e inicia sesión con la misma cuenta de esta computadora. En el celular, usa la opción para agregar Captura ELISA a la pantalla de inicio.</p><img class="capQR" src="/captura-qr.png" loading="lazy" alt="Código QR para abrir la captura del lector"><a id="capPhoneUrl" class="kitLink" href="http://localhost:8787/celular" target="_blank" rel="noopener">Abrir captura en el celular</a><div class="btnrow"><button id="capCopy" type="button">Copiar enlace</button><button data-close type="button">Cerrar</button></div><p id="capCopyState" role="status" class="notice"></p></div></dialog>
+<dialog id="extGuide" class="dialog extGuide" aria-labelledby="extTitle"><form method="dialog">
+  <h2 id="extTitle">Fijar ELISA en Chrome</h2>
+  <p>Abre la ficha desde el logo del laboratorio en tu computadora.</p>
+  <a class="extDownload" id="extDownload" href="/extension-elisa.zip" download="ELISA-Placas.zip">Descargar extensión (.zip)</a>
+  <ol>
+    <li>En Windows, haz clic derecho en el ZIP y elige <b>Extraer todo</b>. Guarda la carpeta en Documentos.</li>
+    <li>Escribe <code>chrome://extensions</code> en Chrome y activa <b>Modo de desarrollador</b>.</li>
+    <li>Pulsa <b>Cargar descomprimida</b> y selecciona la carpeta que contiene <code>manifest.json</code>.</li>
+    <li>Abre el menú de extensiones (pieza de rompecabezas) y pulsa la <b>chincheta</b> junto a <b>Placas ELISA</b>.</li>
+  </ol>
+  <div class="btnrow"><button type="submit">Cerrar</button></div>
+</form></dialog>
+<dialog id="kitDialog" class="dialog kitDialog" aria-labelledby="kitDialogTitle"><div class="kitDialogBody">
+ <div class="kitDialogTop"><div><h2 id="kitDialogTitle">Registrar un kit ELISA</h2><p class="secondary">Etiqueta del kit e inserto del fabricante</p></div><button data-close type="button">Cerrar</button></div>
+ <fieldset id="kitSources"><legend>Imágenes de origen</legend><div class="kitFileGrid"><label>Etiqueta de la caja<input id="kitLabelFile" type="file" accept="image/jpeg,image/png,image/webp"><span id="kitLabelName" class="help"></span></label><label>Páginas del inserto<input id="kitPageFiles" type="file" multiple accept="image/jpeg,image/png,image/webp"><span class="help">Incluye todas las caras, en orden de lectura.</span></label></div><a id="kitLabelPreview" class="kitLink" target="_blank" rel="noopener" hidden>Ver etiqueta original</a><ol id="kitPageOrder" class="kitPageOrder"></ol><button type="button" id="kitAnalyze" class="primary">Leer etiqueta e inserto</button></fieldset>
+ <p id="kitProgress" class="kitProgress" aria-live="polite"></p><p id="kitError" role="alert" class="error"></p>
+ <div id="kitReview" hidden>
+  <h3>Revisar antes de guardar</h3><p id="kitWarnings" class="kitWarnings"></p><div class="kitFileGrid" id="kitMeta"></div>
+  <details class="kitDetails" open><summary>Controles y criterios del inserto</summary><div id="kitControlRows"></div><button type="button" id="kitAddControl">Añadir control</button>
+  <label>Criterios de validez<textarea id="kitQC" rows="3"></textarea></label><label>Interpretación de las muestras<textarea id="kitInterpret" rows="3"></textarea></label>
+  <label>Cálculo de la ficha<select id="kitMode"><option value="manual">Revisión con los criterios de este inserto</option></select></label><p class="help">Los cálculos predefinidos solo se ofrecen para referencias compatibles. Selecciónalos si los controles y criterios coinciden con el inserto.</p></details>
+  <details class="kitDetails"><summary>Comparar transcripción y traducción</summary><label>Página del inserto<select id="kitReviewPage"></select></label><div class="kitReviewGrid"><a id="kitPageOriginal" target="_blank" rel="noopener"><img id="kitReviewImage" alt="Página original del inserto"></a><div><label>Transcripción original<textarea id="kitOriginalText" rows="12"></textarea></label><label>Idioma<select id="kitLang"><option value="es">Español</option><option value="en">Inglés</option><option value="mixed">Inglés y español</option><option value="other">Otro</option></select></label><label id="kitTranslationRow">Traducción al español<textarea id="kitSpanishText" rows="10"></textarea></label><p id="kitPageNote" class="help"></p></div></div></details>
+  <details class="kitDetails" open><summary>Flujograma para imprimir · A5</summary><p class="help">Cada paso se vincula a una página del inserto. El PDF tiene 1 cm de margen en los cuatro bordes.</p><div id="kitSteps"></div><button id="kitAddStep" type="button">Añadir paso</button></details>
+  <button class="primary" id="kitSave" type="button">Guardar kit y abrir ficha</button>
+ </div></div></dialog>
+<dialog id="kitDocDialog" class="dialog kitDialog" aria-labelledby="kitDocTitle"><div class="kitDialogBody">
+ <div class="kitDialogTop"><div><h2 id="kitDocTitle">Documentos del kit</h2><p id="kitDocIdentity" class="secondary"></p></div><button data-close type="button">Cerrar</button></div>
+ <div class="kitDocTools"><label>Documento<select id="kitDocSelect"></select></label><a id="kitDocDownload" class="kitLink">Descargar PDF</a><a id="kitDocTab" target="_blank" rel="noopener" class="kitLink">Abrir para imprimir</a></div>
+ <p id="kitDocHint" class="help"></p><iframe id="kitDocFrame" title="Documento del kit"></iframe><details class="kitDetails"><summary>Imágenes originales</summary><div id="kitRawFiles" class="kitDocTools"></div></details>
+ </div></dialog>
+
+<dialog class="dialog" id="readDialog"><form id="readForm"><h2>Cargar lecturas</h2><label>Origen de las lecturas<select id="readFormat"><optgroup label="Pegar datos"><option value="list">Dos columnas · Pocillo y DO</option><option value="matrix">Matriz de Excel · completa o parcial</option></optgroup><option id="bandSource" value="stored" hidden disabled>Bandas 450/620 guardadas en la ficha</option></select></label><div id="pasteFields"><p class="help" id="readHelp"></p><label>Lecturas<textarea id="readText" rows="7" spellcheck="false"></textarea></label><p class="help">Ingresa las DO finales con punto o coma decimal. Puedes asignar los códigos después.</p></div><p class="error" id="readerr" role="alert"></p><div class="btnrow"><button type="button" data-close>Cancelar</button><button class="primary" id="readSubmit">Aplicar lecturas</button></div></form></dialog>
+<dialog class="dialog" id="posDialog"><form id="posForm"><h2>Editar controles y DO</h2><p class="help">Puedes cambiar el rótulo, el pocillo y su lectura. Al mover un control, la DO permanece en su pocillo físico. Si desplazas una muestra, su código pasa al pocillo liberado.</p><div id="posfields"></div><p class="error" id="poserr" role="alert"></p><div class="btnrow"><button type="button" data-close>Cancelar</button><button class="primary">Guardar controles</button></div></form></dialog>
+<dialog class="dialog" id="newDialog"><form id="newForm"><h2>Iniciar otra ficha</h2><p class="help" id="newmsg"></p><div class="btnrow"><button type="button" data-close>Volver</button><button type="button" id="backupReset">Guardar ficha actual</button><button class="primary">Iniciar ficha</button></div></form></dialog>
+<dialog class="dialog scanDialog" id="scanDialog"><form id="scanForm">
+<h2 id="scanHeading">Revisar imagen</h2><p class="secondary" id="scanKit"></p>
+<button type="button" id="aiRetry" hidden>Reintentar lectura</button><button type="button" id="aiSwitch" hidden></button><a id="aiOnline" hidden href="http://localhost:8787" target="_blank" rel="noopener">Abrir el aplicativo en línea</a><p id="scanStatus" role="status" class="notice"></p>
+<div id="scanPreview" hidden><img id="scanImg" class="scanImg" alt="Imagen original para comparar con la transcripción"><div class="plateActions"><button type="button" id="scanZoom">Ampliar imagen</button></div></div>
+<section id="scanCheck" hidden aria-live="polite" class="captureCheck"><strong id="scanCheckSummary"></strong><p id="scanCheckNote"></p><details id="scanCheckDetails"><summary>Ver diferencias por pocillo</summary><div class="tablewrap"><table class="list"><thead><tr><th>Pocillo</th><th>Primera lectura</th><th>Cotejo de la foto</th><th>Relectura de GPT</th></tr></thead><tbody id="scanCheckDiffs"></tbody></table></div></details></section>
+<div id="scanReview" hidden><div class="reviewline"><h3>Revisar pocillos</h3><span class="secondary" id="scanCount"></span></div><label class="reviewOnly"><input type="checkbox" id="scanOnly">Ver solo los pendientes de revisión</label><p class="help">Compara la DO con el recorte original. Las lecturas dudosas quedan desmarcadas. Puedes corregirlas o seleccionarlas tras verificarlas. El código de muestra puede completarse después.</p><section id="dualPane" hidden><label>Orden en el informe<select id="dualOrderChoice"><option value="">Selecciona el orden indicado en el original</option><option value="450/620">450 nm arriba / 620 nm abajo</option><option value="620/450">620 nm arriba / 450 nm abajo</option></select></label><label>Lecturas para la ficha<select id="dualMethod"><option value="raw">Guardar ambas · elegir la DO después</option><option value="450">DO a 450 nm</option><option value="620">DO a 620 nm</option><option value="difference">DO 450 − DO 620</option></select></label><label class="reviewOnly"><input type="checkbox" id="dualShowZero">Mostrar también pocillos con 0/0 sin asignar<span id="dualZeroCount"></span></label><div class="tablewrap"><table class="list"><thead><tr><th>Usar</th><th>Pocillo</th><th id="dualHeading1">450 nm</th><th id="dualHeading2">620 nm</th><th>DO a ficha</th><th>Código</th><th>Original</th><th>Revisión</th></tr></thead><tbody id="dualRows"></tbody></table></div></section><div class="tablewrap"><table class="list"><thead><tr><th>Usar</th><th>Pocillo</th><th>Código o control</th><th>DO</th><th>Original</th><th>Revisión</th></tr></thead><tbody id="scanRows"></tbody></table></div><button type="button" id="scanAdd">Añadir fila</button></div>
+<p id="scanErr" role="alert" class="error"></p><div class="btnrow"><span id="applyHint" role="status"></span><button data-close type="button">Cancelar</button><button type="submit" class="primary" id="scanApply" disabled>Aplicar a la ficha</button></div>
+</form></dialog>
+
+<script id="saved-run" type="application/json">null</script>
+<script id="appCode">
+'use strict';
+const $ = id => document.getElementById(id);
+const logoUrl = 'data:image/png;base64,__OFFLINE_PLATE_ICON__';
+const assayName = () => profile().record?profile().kit:assayFamily()==='igm'?'DENGUE IgM':'DENGUE NS1';
+const rows = [...'ABCDEFGH'];
+const addresses = Array.from({length:96}, (_, i) => rows[i % 8] + (1 + Math.floor(i / 8)));
+const profiles = {
+  ns1: {kit:'Merilisa i Dengue NS1 Ag', brand:'Meril Diagnostics', ref:'DNSELI-02', lot:'', exp:'', controls:['CN1','CN2','CN3','CP'], defaultMap:['A1','B1','C1','D1']},
+  igm: {kit:'Dengue ELISA IgM Capture', brand:'Vircell', ref:'M1018', lot:'', exp:'', controls:['CP','CC1','CC2','CN'], defaultLabels:['CP','Co','Co','CN'], defaultMap:['A1','C1','D1','B1']}
+};
+const ctrlName = {CP:'Control positivo',CN:'Control negativo',CN1:'Control negativo 1',CN2:'Control negativo 2',CN3:'Control negativo 3',CC1:'Control de corte 1',CC2:'Control de corte 2'};
+const layoutFields = [
+  ['number','N.º de ficha','text'],['date','Fecha','date'],['person','Responsable','text',true],
+  ['lot','Lote','text'],['exp','Vencimiento','date']
+];
+const otherFields = [['area','Área','text',true],['form','Código de formato','text'],['edition','Edición','text'],['author','Elaborado por','text',true],['review','Revisado por','text',true],['approval','Aprobado por','text',true]];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const localDate = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function fresh(key) {
+  const p = profiles[key];
+  return {meta:{number:'',date:localDate(),person:'',lot:p.lot,exp:p.exp,area:'Metaxénicas y zoonosis',form:'',edition:'',author:'',review:'',approval:''},roles:p.controls.slice(),map:p.defaultMap.slice(),labels:(p.defaultLabels||p.controls).slice(),wells:{},colors:{},bandsByWell:{},pendingCodes:''};
+}
+const S = {key:'ns1', drafts:{ns1:fresh('ns1'),igm:fresh('igm')},selected:''};
+const run = () => S.drafts[S.key];
+const profile = () => profiles[S.key];
+const activeRoles = () => run().roles;
+const kindOf = role => String(role||'').replace(/\d+$/,'');
+const kindLabels = {CN:'CN',CP:'CP',CC:'Co',CI:'CI',OT:'Otro'};
+function controlCounts(roles){
+  const counts={};
+  for(const role of roles){const k=kindOf(role);counts[k]=(counts[k]||0)+1;}
+  return counts;
+}
+function describeControls(roles){
+  const counts=controlCounts(roles);
+  return ['CN','CP','CC','CI','OT'].filter(k=>counts[k]).map(k=>counts[k]+' '+kindLabels[k]).join(' · ')||'Sin controles';
+}
+function layoutNotice(){
+  const current=activeRoles().filter(role=>kindOf(role)!=='CI'),expected=profile().controls;
+  if(assayFamily()==='ns1'&&current.every(role=>['CN','CP'].includes(kindOf(role))))return '';
+  if(current.map(kindOf).sort().join()===expected.map(kindOf).sort().join())return '';
+  return 'El kit indica '+describeControls(expected)+'. Esta corrida tiene '+describeControls(current)+'. La interpretación queda pendiente.';
+}
+const assayFamily = () => profile().mode || S.key;
+const kitOnline='http://localhost:8787';
+const controlDescription=(role,p=profile())=>p.descriptions?.[role]||ctrlName[role]||({CN:"Control negativo",CP:"Control positivo",CC:"Control de corte",CI:"Control interno",OT:"Otro control"}[kindOf(role)]||role);
+function knownKitMode(data){
+  const brand=data.brand.toLowerCase(),ref=data.ref.trim().toUpperCase();
+  return ref==='M1018'&&brand.includes('vircell')?'igm':ref==='DNSELI-02'&&brand.includes('meril')?'ns1':'manual';
+}
+function attachKit(id,data){
+  if(!/^[a-f0-9-]{36}$/.test(id)||!data||!['kit','brand','ref','exp','lot','mode','qc','interpretation'].every(k=>typeof data[k]==='string')||!data.kit.trim()||!Array.isArray(data.controls)||data.controls.length>96)throw Error('Ficha de kit inválida.');
+  const key='kit-'+id;
+  if(Object.hasOwn(profiles,key))return key;
+  const kinds={CP:'Control positivo',CN:'Control negativo',CC:'Control de corte',OT:'Control del inserto'};
+  const counts={},used=new Set(),roles=[],labels=[],map=[],descriptions={};
+  for(const c of data.controls){
+    if(!c||!Object.hasOwn(kinds,c.kind)||!addresses.includes(c.well)||used.has(c.well)||typeof c.label!=='string'||!c.label.trim()||c.label.length>16)throw Error('Control de kit inválido.');
+    used.add(c.well);counts[c.kind]=(counts[c.kind]||0)+1;
+    const total=data.controls.filter(o=>o.kind===c.kind).length;
+    const role=c.kind+(total>1||c.kind==='CC'||c.kind==='OT'?counts[c.kind]:'');
+    roles.push(role);labels.push(c.label);map.push(c.well);descriptions[role]=kinds[c.kind];
+  }
+  const mode=data.mode==='manual'?'manual':knownKitMode(data);
+  if(mode!==data.mode||(mode!=='manual'&&profiles[mode].controls.slice().sort().join()!==roles.slice().sort().join()))throw Error('Los controles o la referencia no coinciden con el cálculo seleccionado.');
+  profiles[key]={...data,mode,controls:roles,defaultLabels:labels,defaultMap:map,descriptions,record:{id,profile:data}};
+  S.drafts[key]=fresh(key);return key;
+}
+// The internal control is recorded independently of the kit controls.
+function isInternalLabel(text){return /^(?:CI|control interno)$/i.test(String(text||'').trim());}
+function internalWells(){return run().map.filter(w=>kindOf(controlAt(w))==='CI');}
+function withInternalControls(changes,base=run()){
+  const found=Object.entries(changes.wells).filter(([,well])=>isInternalLabel(well.id));
+  if(!found.length)return changes;
+  const roles=[...(changes.roles||base.roles)],map=[...(changes.map||base.map)],labels=[...(changes.labels||base.labels)];
+  const wells={...changes.wells};
+  for(const [w,value] of found){
+    if(map.includes(w))throw Error('Revisa el tipo de control en '+w+'.');
+    roles.push(nextRole('CI',roles));map.push(w);labels.push('CI');
+    if(value.od)wells[w]={...value,id:''};else delete wells[w];
+  }
+  checkLabels(labels,{controls:roles},Object.values(wells).map(v=>v.id),true);
+  return {...changes,roles,map,labels,wells};
+}
+function controlAt(w) {return activeRoles()[run().map.indexOf(w)] || '';}
+function labelAt(w){return run().labels[run().map.indexOf(w)] || '';}
+function item(w) {return run().wells[w] || {id:'',od:''};}
+function repetitionLabels(identifiers){
+  const first=new Map(),counts=new Map(),labels=new Map();
+  for(const w of addresses){
+    const key=String(identifiers.get(w)||'').trim().toUpperCase();
+    if(!key)continue;
+    if(!first.has(key)){first.set(key,w);counts.set(key,0);continue;}
+    const n=counts.get(key)+1;counts.set(key,n);
+    labels.set(w,'Repetición '+n+' · '+first.get(key));
+  }
+  return labels;
+}
+function plateCodes(){
+  return new Map(addresses.filter(w=>!controlAt(w)&&item(w).id).map(w=>[w,item(w).id]));
+}
+function repeatText(text){return text?'<small class="repeatLabel">'+esc(text)+'</small>':'';}
+function hasBandRecord(w){
+  const b=run().bandsByWell[w];
+  return Boolean(b&&(b.recorded||units(b.a)!==0||units(b.b)!==0));
+}
+function entries() {return addresses.filter(w => item(w).id);}
+function used(w) {return Boolean(controlAt(w) || item(w).id);}
+const scale = 1000000;
+function units(value) {
+  const s = String(value ?? '').trim().replace(',','.');
+  if (!/^[+-]?(?:\d{1,4}(?:\.\d{1,6})?|\.\d{1,6})$/.test(s)) return null;
+  const [int, frac=''] = s.replace(/^[+-]/,'').split('.');
+  const n = Number(int || 0) * scale + Number(frac.padEnd(6,'0'));
+  return s.startsWith('-') ? -n : n;
+}
+// Numeric arithmetic uses units() only for exact readings. Bounds keep their sign
+// in the plate, independent comparisons, saved worksheets and printed output.
+const boundOf=value=>String(value??'').trim().match(/^[<>]/)?.[0]||'';
+const boundaryUnits=value=>units(String(value??'').trim().replace(/^[<>][ \t]*/,''));
+const validReading=value=>boundaryUnits(value)!==null;
+const sameReading=(a,b)=>boundOf(a)===boundOf(b)&&boundaryUnits(a)===boundaryUnits(b);
+function withinControlLimits(od,lower,upper){
+  const n=boundaryUnits(od);
+  if(boundOf(od)==='>')return n>=upper?false:upper===Infinity&&n>=lower?true:null;
+  if(boundOf(od)==='<')return n<=lower?false:lower===-Infinity&&n<=upper?true:null;
+  return n>lower&&n<upper;
+}
+const doText = value => String(value || '').replace('.',',');
+function numberText(value, places=6) {
+  return new Intl.NumberFormat('es-PE',{useGrouping:false,minimumFractionDigits:3,maximumFractionDigits:places}).format(value).replace('.',',');
+}
+function dateText(v) {
+  if(!v) return '—';
+  return v.split('-').reverse().join('/');
+}
+function expired() {
+  const {date,exp} = run().meta;
+  return Boolean(date && exp && (exp.length===7 ? date.slice(0,7) : date) > exp);
+}
+function quality(){
+  const roles=activeRoles(),missing=[],limited=[],bad=[],layout=layoutNotice();
+  const basic={missing,limited,bad,ref:null,expired:expired(),layout};
+  const ns=assayFamily()==='ns1';
+  let sum=0;
+  run().map.forEach((w,i)=>{
+    const od=item(w).od,k=kindOf(roles[i]);
+    if(k==='CI')return;
+    if(!validReading(od)){missing.push(w);return;}
+    if(layout||assayFamily()==='manual')return;
+    const valid=k==='CN'?withinControlLimits(od,-Infinity,ns?300000:500000):
+      k==='CP'?withinControlLimits(od,ns?1000000:900000,Infinity):withinControlLimits(od,550000,1500000);
+    const reference=k===(ns?'CN':'CC');
+    if(valid===false)bad.push(run().labels[i]+' ('+w+')');
+    else if(valid===null||(reference&&boundOf(od)))limited.push(w);
+    if(reference&&!boundOf(od))sum+=units(od);
+  });
+  if(layout)return {...basic,state:'pending'};
+  if(assayFamily()==='manual')return {...basic,state:missing.length?'pending':'manual'};
+  if(ns){
+    const negatives=run().map.filter(w=>kindOf(controlAt(w))==='CN'&&validReading(item(w).od));
+    const positives=run().map.filter(w=>kindOf(controlAt(w))==='CP');
+    const mean=negatives.length&&negatives.every(w=>!boundOf(item(w).od))?sum/(scale*negatives.length):null;
+    const needsCP=!positives.length||positives.some(w=>missing.includes(w));
+    const ref=mean!==null&&!bad.length?mean+0.30:null;
+    let state='pending';
+    if(bad.length)state='invalid';
+    else if(ref!==null&&!needsCP&&!limited.length)
+      state=negatives.length===3&&positives.length===1?'valid':'alternateControlCount';
+    return {...basic,state,sum,negatives,mean,ref,needsCP};
+  }
+  const state=bad.length?'invalid':missing.length||limited.length?'pending':'valid';
+  const ref=state==='valid'?sum/(2*scale):null;
+  return {...basic,state,sum,ref};
+}
+const manualOutcomes=['Negativo','Positivo','Dudoso','No reactiva','Reactiva','Indeterminado'];
+function resultContext(w){
+  const r=run(),roles=r.roles.filter(role=>kindOf(role)!=='CI');
+  const controls=r.map.filter(p=>kindOf(controlAt(p))!=='CI');
+  const parts=[r.meta.lot,r.meta.exp,r.meta.date,item(w).id,item(w).od,controls.map(p=>[p,item(p).od])];
+  if(roles.join()!==profile().controls.join())parts.push(roles);
+  return JSON.stringify(parts);
+}
+function currentManualResult(w){
+  const entry=run().manualResults?.[w];
+  return entry&&manualOutcomes.includes(entry.value)&&entry.context===resultContext(w)?entry.value:'';
+}
+function interpret(w,q){
+  if(kindOf(controlAt(w))==='CI')return {text:'Control interno',symbol:'',type:''};
+  const od=item(w).od,d=boundaryUnits(od),bound=boundOf(od);
+  if(d===null&&hasBandRecord(w))return {text:'DO pendiente de elección',symbol:'',type:''};
+  if(q.state==='invalid') return {text:'Corrida inválida',symbol:'INV',type:'bad'};
+  if(q.expired) return {text:'Lote vencido',symbol:'VTO',type:'warn'};
+  if(d===null) return {text:'Sin lectura',symbol:'',type:''};
+  if(q.layout)return {text:'Distribución de controles pendiente',symbol:'SC',type:''};
+  if(q.state==='pending') return {text:q.limited?.length?'Control fuera de escala · revisar':q.needsCP?'Falta CP':'Faltan controles',symbol:'SC',type:''};
+  if(assayFamily()==='manual'){
+    const value=currentManualResult(w);
+    return {text:value||'Revisar según inserto',symbol:value?'M':'',type:''};
+  }
+  if(assayFamily()==='ns1'){
+    const n=q.negatives.length;
+    const delta=n*d-(q.sum+n*300000);
+    if(bound==='<'?delta<=0:!bound&&delta<0)return {text:'No reactiva',symbol:'−',type:'good'};
+    if(bound!=='<'&&delta>=0)return {text:'Reactivo',symbol:'R',type:'warn'};
+    return {text:'DO fuera de escala · revisar',symbol:'?',type:'warn'};
+  }
+  if(bound){
+    if(bound==='>'&&20*d>=11*q.sum)return {text:'Positivo',symbol:'+',type:'bad'};
+    if(bound==='<'&&20*d<=9*q.sum)return {text:'Negativo',symbol:'−',type:'good'};
+    return {text:'DO fuera de escala · revisar',symbol:'?',type:'warn'};
+  }
+  const numerator=d*20;
+  const index=numerator/q.sum;
+  if(numerator < 9*q.sum) return {text:'Negativo',symbol:'−',type:'good',index};
+  if(numerator > 11*q.sum) return {text:'Positivo',symbol:'+',type:'bad',index};
+  return {text:'Dudoso · reanalizar o solicitar otra muestra',symbol:'+/−',type:'warn',index};
+}
+function qcLabel(q){
+  if(q.layout)return 'Distribución distinta al kit';
+  if(q.state==='manual')return 'Revisión según inserto';
+  if(q.state==='alternateControlCount')return 'Distribución distinta al kit';
+  if(q.state==='pending'&&q.needsCP&&q.ref!==null)return 'Falta CP';
+  return q.state==='invalid'?'Controles fuera de rango':q.state==='pending'?'Controles pendientes':'Controles válidos';
+}
+const rawTemplate=document.documentElement.cloneNode(true);
+function downloadApp(includeRun) {
+  const copy=rawTemplate.cloneNode(true);
+  const icon=copy.querySelector('link[rel="icon"]');
+  icon.type='image/png';icon.href='data:image/png;base64,__OFFLINE_PLATE_ICON__';
+  icon.setAttribute('sizes','32x32');
+  for(const id of ['kitCode','captureCode'])if(!copy.querySelector('#'+id)&&$(id))copy.querySelector('body').append($(id).cloneNode(true));
+  for(const script of copy.querySelectorAll('script:not(#saved-run):not(#appCode):not(#kitCode):not(#captureCode)')) script.remove();
+  const snapshot=includeRun?{version:1,key:S.key,run:run(),kit:profile().record}:null;
+  copy.querySelector('#saved-run').textContent=JSON.stringify(snapshot).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+  const data = new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=UTF-8'});
+  const a=document.createElement('a'), url=URL.createObjectURL(data);
+  const name=run().meta.number.replace(/[^\p{L}\p{N}._-]/gu,'_').slice(0,40);
+  a.download=includeRun?'Ficha_ELISA_'+S.key.toUpperCase()+'_'+(name || run().meta.date || 'sin_numero')+'.html':'Hoja-ELISA.html';
+  a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function restore(saved=JSON.parse($('saved-run').textContent)){
+  if(!saved) return;
+  if(saved.kit&&saved.key==='kit-'+saved.kit.id)attachKit(saved.kit.id,saved.kit.profile);
+  if(saved.version!==1 || !Object.hasOwn(profiles,saved.key)) throw Error();
+  const draft=fresh(saved.key), x=saved.run;
+  const roles=x?.roles===undefined?profiles[saved.key].controls:x.roles;
+  if(!Array.isArray(roles)||roles.length>96||new Set(roles).size!==roles.length||roles.some(c=>typeof c!=='string'||!/^(CN|CP|CC|CI|OT)([1-9]\d?)?$/.test(c)))throw Error();
+  draft.roles=roles.slice();
+  if(!x || !x.meta || !x.wells || !Array.isArray(x.map) || x.map.length!==roles.length || new Set(x.map).size!==x.map.length || x.map.some(w=>!addresses.includes(w))) throw Error();
+  // A saved map is indexed by the stable control roles. Keep it and its original labels.
+  const savedRoles={...profiles[saved.key],controls:roles};
+  const labels=x.labels===undefined?savedRoles.controls:x.labels;
+  checkLabels(labels,savedRoles,Object.values(x.wells).map(v=>v.id||''),true);
+  draft.labels=labels.slice();
+  for(const k of Object.keys(draft.meta)) {if(typeof x.meta[k]!=='string') throw Error();draft.meta[k]=x.meta[k];}
+  draft.map=x.map.slice();
+  for(const [w,v] of Object.entries(x.wells)){
+    if(!addresses.includes(w)||typeof v.id!=='string'||typeof v.od!=='string'||(v.od!==''&&!validReading(v.od))||(x.map.includes(w)?v.id!=='':!v.id&&!v.od)||v.id.length>32) throw Error();
+    draft.wells[w]={id:v.id,od:v.od};
+  }
+  if(profiles[saved.key].mode==='manual'&&x.manualResults){
+    draft.manualResults={};
+    for(const [w,r] of Object.entries(x.manualResults))if(addresses.includes(w)&&manualOutcomes.includes(r?.value)&&typeof r.context==='string')draft.manualResults[w]={value:r.value,context:r.context};
+  }
+  if(x.colors){
+    if(typeof x.colors!=='object'||Array.isArray(x.colors))throw Error();
+    for(const [w,tint] of Object.entries(x.colors)){
+      if(!addresses.includes(w)||!Object.hasOwn(wellColorNames,tint))throw Error();
+      draft.colors[w]=tint;
+    }
+  }
+  draft.bandsByWell=normalizeSavedBands(x.bandsByWell);
+  draft.pendingCodes=typeof x.pendingCodes==='string'?x.pendingCodes:'';
+  const restored=withInternalControls(draft,draft);
+  S.key=saved.key;S.drafts[S.key]=restored;
+}
+// Only read the JSON snapshot produced by Guardar ficha editable.
+function readSavedRun(html){
+  const match=html.match(/<script id="saved-run" type="application\/json">([^<]*)<\/script>/i);
+  if(!match)throw Error();
+  const snapshot=JSON.parse(match[1]);
+  if(snapshot?.version!==1||typeof snapshot.key!=='string'||!snapshot.run)throw Error();
+  return snapshot;
+}
+$('openSavedRun').onclick=()=>{const input=$('savedRunFile');input.value='';input.click();};
+$('savedRunFile').onchange=async e=>{
+  const file=e.target.files[0],message=$('openSavedStatus');if(!file)return;
+  try{
+    const saved=readSavedRun(await file.text());
+    if(Object.hasOwn(S.drafts,saved.key)&&JSON.stringify(S.drafts[saved.key])!==JSON.stringify(fresh(saved.key))){
+      message.textContent='Hay datos en la ficha de ese ensayo. Abre otra pestaña del aplicativo para recuperar la guardada.';return;
+    }
+    restore(saved);S.selected=null;renderAll();message.textContent='Ficha recuperada con sus códigos y controles.';
+  }catch{message.textContent='Elige el archivo HTML creado con «Guardar ficha editable».';}
+};
+function renderFields(container,definitions){
+  $(container).innerHTML=definitions.map(([key,title,type,wide])=>{
+    const actual=key==='exp'&&(profile().record?run().meta.exp.length===7:assayFamily()==='igm')?'month':type;
+    const lim=key==='number'?24:key==='edition'?9:key==='form'?18:58;
+    return '<label class="'+(wide?'wide':'')+'">'+title+'<input data-field="'+key+'" type="'+actual+'" maxlength="'+lim+'" value="'+esc(run().meta[key])+'"></label>';
+  }).join('');
+}
+const wellColorNames={cp:'Rosa',cn:'Azul',cc:'Amarillo'};
+function automaticWellColor(w){
+  const role=controlAt(w);
+  if(role.startsWith('CP'))return 'cp';
+  if(role.startsWith('CN'))return 'cn';
+  if(role.startsWith('CC'))return 'cc';
+  return '';
+}
+function wellColor(w){return run().colors[w]||automaticWellColor(w);}
+function updateColorEditor(chosen){
+  const panel=$('wellColors'),effective=chosen||({CP:'cp',CN:'cn',CC:'cc'}[$('wellType').value]||'');
+  panel.dataset.chosen=chosen;
+  for(const b of panel.querySelectorAll('[data-well-color]'))b.setAttribute('aria-pressed',String(b.dataset.wellColor===effective));
+  $('wellColorStatus').textContent=chosen?'Color elegido: '+wellColorNames[chosen]:'Automático: '+(wellColorNames[effective]||'sin marca');
+  $('wellColorAuto').hidden=!chosen;
+}
+$('wellColors').addEventListener('click',e=>{
+  const b=e.target.closest('[data-well-color]');
+  if(b)updateColorEditor(b.dataset.wellColor);
+});
+$('wellColorAuto').onclick=()=>updateColorEditor('');
+function renderPlate(){
+  closeWell();
+  closeQuick();
+  $('positions').disabled=!activeRoles().length;
+  $('controlSummary').textContent='Controles en placa · '+describeControls(activeRoles());
+  const reps=repetitionLabels(plateCodes());
+  const head='<thead><tr><th scope="col"></th>'+Array.from({length:12},(_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr></thead>';
+  $('plate').innerHTML=head+'<tbody>'+rows.map(r=>'<tr><th scope="row">'+r+'</th>'+Array.from({length:12},(_,i)=>{
+    const w=r+(i+1), c=controlAt(w),v=item(w), label=labelAt(w)||v.id||(v.od||hasBandRecord(w)?'Sin código':'·'),tint=wellColor(w),cl=tint||(v.id||v.od||hasBandRecord(w)?'plain':'');
+    const desc=w+' · '+((c?labelAt(w)+' · '+controlDescription(c):'')||v.id||(v.od?'DO sin código':hasBandRecord(w)?'Bandas guardadas · DO pendiente':'Libre'))+(v.od?' · DO '+doText(v.od):'');
+    return '<td><button class="well '+cl+'" data-w="'+w+'" aria-controls="quickMenu wellDialog" aria-expanded="false" title="'+esc(desc)+(tint?' · '+wellColorNames[tint]:'')+'" aria-label="'+esc(desc)+(tint?' · '+wellColorNames[tint]:'')+'"><span>'+esc(label)+'</span>'+repeatText(reps.get(w))+(hasBandRecord(w)&&!v.od?'<small>DO pendiente</small>':'')+(v.od?'<small>'+esc(doText(v.od))+'</small>':'')+'</button></td>';
+  }).join('')+'</tr>').join('')+'</tbody>';
+  const n=addresses.filter(w=>used(w)||item(w).od||hasBandRecord(w)).length;$('occupancy').textContent=n+' / 96 ocupados';
+}
+function metric(label,value){return '<div class="metric"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';}
+function renderQuality(q){
+  $('qcstatus').textContent=qcLabel(q);$('qcstatus').className='tag '+(q.state==='valid'?'good':q.state==='invalid'?'bad':'');
+  const internals=internalWells(),section=$('internalReadings');
+  section.hidden=!internals.length;
+  section.innerHTML=internals.length?'<strong>Control interno (CI)</strong> · '+internals.map(w=>'<button type="button" class="linkbtn" data-w="'+esc(w)+'">'+esc(w)+'</button> · DO '+esc(doText(item(w).od)||'pendiente')).join(' / '):'';
+  const total=run().map.length-internals.length,filled=total-q.missing.length;
+  if(assayFamily()==='manual'){
+    $('metrics').innerHTML=metric('Controles con lectura',filled+' de '+total);
+    $('qcinfo').textContent=q.layout||(q.missing.length?'Faltan lecturas en '+q.missing.join(', ')+'.':'Revisa la validez según los criterios del kit.');
+    $('expnotice').textContent=q.expired?'Lote vencido en la fecha de la corrida.':'';
+    return;
+  }
+  let txt=metric('Controles con lectura',filled+' de '+total);
+  if(assayFamily()==='ns1'){
+    const n=q.negatives?.length||0;
+    txt+=metric(n?'Media de CN ('+n+')':'Media de CN',q.mean==null?'—':numberText(q.mean,7));
+  }
+  txt+=metric(assayFamily()==='ns1'?'Punto de corte (DO)':'Media de los dos Co (DO)',q.ref===null?'—':numberText(q.ref,7));
+  $('metrics').innerHTML=txt;
+  const notes=[];
+  if(q.layout)notes.push(q.layout);
+  else if(q.state==='invalid')notes.push('Fuera de rango: '+q.bad.join(', ')+'. Invalidar y repetir la corrida.');
+  else if(q.state==='valid')notes.push('Los controles cumplen los criterios del ensayo.');
+  else{
+    if(q.negatives&&!q.negatives.length)notes.push('Ingresa la lectura de un CN para calcular el corte.');
+    if(q.needsCP)notes.push('Falta la lectura del CP.');
+    if(!q.negatives&&q.missing.length)notes.push('Faltan lecturas de control en '+q.missing.join(', ')+'.');
+    if(q.limited.length)notes.push('Control fuera de escala en '+q.limited.join(', ')+'.');
+    if(q.ref!==null)notes.push('El flujograma del kit indica 3 CN y 1 CP.');
+  }
+  const cnLinks=(q.negatives||[]).map(w=>'<button type="button" class="linkbtn" data-w="'+esc(w)+'" title="Editar '+esc(w)+'">'+esc(w+' ('+doText(item(w).od)+')')+'</button>');
+  $('qcinfo').innerHTML=esc(notes.join(' '))+(cnLinks.length?' CN con lectura: '+cnLinks.join(', ')+'.':'');
+  $('expnotice').textContent=q.expired?'Lote vencido en la fecha de la corrida. Interpretación suspendida.':'';
+}
+function renderResults(q){
+  const reps=repetitionLabels(plateCodes());
+  const samples=addresses.filter(w=>!controlAt(w)&&(item(w).id||item(w).od||hasBandRecord(w)));
+  const pending=samples.filter(w=>!item(w).id).length, isIg=assayFamily()==='igm';
+  $('samplecount').textContent=samples.length+' '+(samples.length===1?'pocillo':'pocillos')+(pending?' · '+pending+' sin código':'');
+  if(!samples.length){$('resultlist').innerHTML='<p class="empty">Aquí aparecerán los códigos o las lecturas que cargues en la placa.</p>';return;}
+  $('resultlist').innerHTML='<table class="list"><thead><tr><th>Pocillo</th><th>Código</th><th>DO</th>'+(isIg?'<th>Índice</th>':'')+'<th>Interpretación</th></tr></thead><tbody>'+samples.map(w=>{
+    const v=item(w),z=v.id?interpret(w,q):{text:'Pendiente de identificación',type:''};
+    const code=v.id?esc(v.id)+repeatText(reps.get(w)):'<button class="linkbtn" data-w="'+w+'">Asignar código</button>';
+    return '<tr><td><button class="linkbtn" data-w="'+w+'">'+w+'</button></td><td>'+code+'</td><td>'+esc(doText(v.od)||(hasBandRecord(w)?'Pendiente':'—'))+'</td>'+(isIg?'<td>'+(z.index===undefined?'—':numberText(z.index))+'</td>':'')+'<td><span class="pill '+z.type+'">'+z.text+'</span></td></tr>';
+  }).join('')+'</tbody></table>';
+}
+function renderRules(){
+  if(assayFamily()==='manual'){
+    $('rules').textContent=[profile().kit,profile().ref,profile().revision].filter(Boolean).join(' · ');
+    $('guideFormula').textContent=profile().interpretation||'Consulta la interpretación en el inserto.';
+    $('guideRanges').innerHTML='';$('guideNext').textContent='Revisión de resultados según el inserto registrado.';
+    $('qcLimits').textContent=profile().qc;return;
+  }
+  const isIg=assayFamily()==='igm';
+  $('rules').textContent=isIg?'Vircell Dengue ELISA IgM Capture, REF M1018. Inserto L-M1018-EN-03, validación e interpretación.':'Merilisa i Dengue NS1 Ag, REF DNSELI-02. Flujograma basado en IFU/DNSELI01/02 del 09/01/2023, pp. 2–4.';
+  $('guideFormula').textContent=isIg?'Índice IgM = (DO de la muestra ÷ media de los dos controles de corte) × 10':'Punto de corte NS1 = media de los CN con lectura + 0,30';
+  const ranges=isIg?[['Negativo','Índice < 9','good'],['Dudoso','9 ≤ índice ≤ 11','warn'],['Positivo','Índice > 11','bad']]:[['No reactiva','DO < punto de corte','good'],['Reactivo','DO ≥ punto de corte','warn']];
+  $('guideRanges').innerHTML=ranges.map(([name,range,style])=>'<div class="'+style+'"><strong>'+name+'</strong><span>'+esc(range)+'</span></div>').join('');
+  $('guideNext').textContent=isIg?'Un resultado dudoso requiere reanálisis o una nueva muestra.':'Si la lectura inicial alcanza o supera el corte, repetir la muestra por duplicado. Si ambos duplicados son no reactivos, se clasifica como no reactiva. Las muestras reactivas requieren confirmación.';
+  $('qcLimits').textContent=isIg?'CP > 0,90 · CN < 0,50 · Cada Co debe ser mayor de 0,55 y menor de 1,50.':'CP > 1,00 · Cada CN < 0,30.';
+}
+function renderCalculation(q){
+  const wells=addresses.filter(w=>!controlAt(w)&&(item(w).id||item(w).od||hasBandRecord(w)));
+  const choice=$('calcWell'), previous=choice.value;
+  choice.innerHTML=wells.map(w=>'<option value="'+w+'">'+esc(w+' · '+(item(w).id||'Sin código'))+'</option>').join('');
+  choice.value=wells.includes(previous)?previous:(wells.find(w=>item(w).id&&validReading(item(w).od))||wells[0]||'');
+  $('sampleChoice').hidden=!wells.length;
+  showCalculation(q);
+}
+function showCalculation(q){
+  const w=$('calcWell').value, box=$('calcTrace'), isIg=assayFamily()==='igm';
+  if(assayFamily()==='manual'){
+    box.textContent=q.expired?'Lote vencido en la fecha de corrida.':w?'Pocillo '+w+' · DO '+(doText(item(w).od)||'pendiente'):'Ingresa los códigos y lecturas de la placa.';return;
+  }
+  const lines=[];
+  if(q.expired)lines.push('El lote estaba vencido en la fecha de la corrida. Interpretación suspendida.');
+  if(q.state==='invalid')lines.push('Corrida inválida. Controles fuera de rango: '+q.bad.join(', ')+'.');
+  if(q.layout)lines.push(q.layout);
+  if(q.limited?.length)lines.push('Control fuera de escala en '+q.limited.join(', ')+'.');
+  if(q.negatives){
+    if(q.needsCP)lines.push('Falta la lectura del CP.');
+  }else if(q.missing.length)lines.push('Falta la DO de los controles en '+q.missing.join(', ')+'.');
+  let outcome;
+  if(q.ref!==null&&!q.expired){
+    const refs=q.negatives||run().map.filter(pos=>controlAt(pos).startsWith('CC'));
+    const terms=refs.map(pos=>pos+' ('+doText(item(pos).od)+')').join(' + ');
+    const cutoff=numberText(q.ref,9);
+    const meanTerm=refs.length===1?terms:'['+terms+'] ÷ '+refs.length;
+    lines.push((isIg?'Media Co':'Corte NS1')+' = '+meanTerm+(isIg?'':' + 0,30')+(isIg||q.sum%refs.length===0?' = ':' ≈ ')+cutoff);
+  }
+  if((q.state==='valid'||q.state==='alternateControlCount')&&!q.expired){
+    const cutoff=numberText(q.ref,9);
+    if(w&&item(w).id&&validReading(item(w).od)){
+      outcome=interpret(w,q);
+      const od=doText(item(w).od);
+      if(boundOf(item(w).od))lines.push('El lector indica DO '+od+'. La cifra exacta queda fuera de escala.');
+      else if(isIg)lines.push('Índice = ('+od+' ÷ '+cutoff+') × 10 ≈ '+numberText(outcome.index,7));
+      else lines.push('DO de la muestra '+od+(outcome.type==='good'?' < ':' ≥ ')+'corte '+cutoff);
+    }else if(w&&!item(w).id)lines.push('Asigna un código al pocillo '+w+' para ver su resultado.');
+    else if(w)lines.push(hasBandRecord(w)?'Elige la DO de trabajo de '+w+' para calcular el resultado.':'Ingresa la DO de '+w+' para calcular el resultado.');
+    else lines.push('Al cargar una muestra podrás ver aquí su cálculo.');
+  }
+  box.innerHTML=lines.map(line=>'<p>'+esc(line)+'</p>').join('')+(outcome?'<p><span class="pill '+outcome.type+'">'+esc(outcome.text.split(' · ')[0])+'</span></p>':'');
+}
+$('calcWell').onchange=()=>showCalculation(quality());
+function renderPaper(q){
+  const reps=repetitionLabels(plateCodes());
+  const m=run().meta,p=profile(),isIg=assayFamily()==='igm', label=qcLabel(q);
+  function controlReadings(prefix){
+    const readings=run().map.filter(w=>controlAt(w).startsWith(prefix)).map(w=>doText(item(w).od));
+    if(assayFamily()==='ns1'&&prefix==='CN')return readings.filter(Boolean).join(' · ');
+    return readings.some(Boolean)?readings.map(v=>v||'—').join(' · '):'';
+  }
+  const cell=(key,value)=>'<th>'+key+'</th><td>'+esc(value||'')+'</td>';
+  let html='<table class="phead"><tr><th class="office" rowspan="2"><img alt="Placas ELISA" src="'+logoUrl+'"></th><th class="formLabel">Formulario</th><td class="doc">'+esc(m.form)+' · Edición N.º '+esc(m.edition)+'</td></tr><tr><th class="formTitle">Ficha de trabajo para prueba de ELISA '+esc(assayName())+'</th><td class="doc">N.º ficha: '+esc(m.number)+'</td></tr></table>';
+  html+='<table class="pmeta"><tr>'+cell('Fecha',dateText(m.date))+cell('Área',m.area)+cell('Ensayo',p.record?p.kit:isIg?'Dengue IgM de captura':'Dengue NS1 Ag')+cell('Responsable',m.person)+'</tr><tr>'+cell('Marca',p.brand)+cell('Referencia',p.ref)+cell('Lote',m.lot)+cell('F. venc.',dateText(m.exp))+'</tr><tr>'+cell('Control pos.',controlReadings('CP'))+cell('Control neg.',controlReadings('CN'))+cell(assayFamily()==='manual'?'Inserto':isIg?'Media Co':'Valor de corte',assayFamily()==='manual'?p.revision:q.ref===null?'':numberText(q.ref,7))+cell('Controles',label)+'</tr></table>';
+  const sampleWells=entries();
+  const dense=sampleWells.length>36||sampleWells.some(w=>item(w).id.length>16);
+  html+='<table class="pplate'+(dense?' dense':'')+'"><thead><tr><th></th>'+Array.from({length:12},(_,i)=>'<th>'+(i+1)+'</th>').join('')+'</tr></thead><tbody>';
+  html+=rows.map(r=>'<tr><th>'+r+'</th>'+Array.from({length:12},(_,i)=>{
+    const w=r+(i+1),v=item(w),c=controlAt(w),z=!c&&v.id?interpret(w,q):null;
+    const tint=wellColor(w);
+    return '<td'+(tint?' class="'+tint+'"':'')+'><b'+(v.id.length>16?' class="longcode"':'')+'>'+esc(labelAt(w)||v.id||'')+'</b>'+repeatText(reps.get(w))+'<span class="odband'+(v.od?'':' odblank')+'">DO '+esc(doText(v.od)||(hasBandRecord(w)?'pendiente':''))+'</span>'+(z?.symbol?'<span class="presult">'+esc(z.text.split(' · ')[0])+'</span>':'')+(z?.index!==undefined?'<span class="pindex">Índice '+esc(numberText(z.index,4))+'</span>':'')+'</td>';
+  }).join('')+'</tr>').join('')+'</tbody></table>';
+  const legend=isIg?'Un resultado dudoso requiere reanálisis o una nueva muestra.':'Si la lectura inicial alcanza o supera el corte, repetir la muestra original por duplicado. Las muestras reactivas requieren confirmación.';
+  const expectedLabels=p.defaultLabels||p.controls;
+  const kitWells=run().map.filter(w=>kindOf(controlAt(w))!=='CI');
+  const labels=kitWells.some((w,i)=>labelAt(w)!==expectedLabels[i])?' Rótulos: '+kitWells.map(w=>labelAt(w)+' = '+controlDescription(controlAt(w))+' ('+w+')').join(' · ')+'.':'';
+  const internal=internalWells().map(w=>w+' · DO '+(doText(item(w).od)||'pendiente')).join(' / ');
+  const formula=isIg?'Índice = (DO muestra / media de los dos Co) × 10.':'Corte = media de los CN con lectura + 0,30. DO < corte: no reactiva. DO ≥ corte: Reactivo.';
+  const guidance=assayFamily()==='manual'?'<b>Interpretación según inserto.</b> '+esc(p.interpretation):isIg
+    ? '<strong class="igmThresholds">Negativo &lt; 9 · Dudoso 9 a 11 · Positivo &gt; 11.</strong>'+esc(formula+' '+legend)
+    : '<b>Interpretación:</b> '+esc(legend)+'<br>'+esc(formula);
+  html+='<div class="pstrip">'+guidance+esc(labels)+(internal?' <b>Control interno (CI)</b> · '+esc(internal)+'.':'')+(q.negatives&&q.ref!==null&&q.state!=='valid'?' <b>Corte calculado con '+q.negatives.length+' CN. El flujograma indica 3 CN y 1 CP.</b>':'')+(q.layout?' <b>'+esc(q.layout)+'</b>':'')+(q.bad.length?' <b>Invalidar y repetir: '+esc(q.bad.join(', '))+'.</b>':'')+(q.expired?' <b>Lote vencido a la fecha de corrida.</b>':'')+'</div>';
+  html+='<table class="pfoot"><tr>'+[['Elaborado por',m.author],['Revisado por',m.review],['Aprobado por',m.approval]].map(([k,v])=>'<td><b>'+k+'</b>'+esc(v)+'</td>').join('')+'</tr></table>';
+  $('paper').innerHTML=html;
+}
+function renderData(){
+  const stored=Object.keys(run().bandsByWell).length;
+  $('bandSource').hidden=$('bandSource').disabled=!stored;
+  const q=quality();renderPlate();renderQuality(q);renderCalculation(q);renderResults(q);renderPaper(q);
+
+}
+function renderAll(){
+  document.querySelectorAll('[data-kit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kit===S.key));
+  $('labLogo').src=logoUrl;
+  $('sheetTitle').textContent='Hoja de trabajo ELISA '+assayName();
+  document.title='ELISA '+assayName()+' · Placas ELISA';
+  $('kitDocs').hidden=!profile().record;
+  $('kitCatalog').value=profile().record?.id||'';
+  $('kitinfo').textContent=profile().kit+' · REF '+profile().ref;
+  renderFields('mainfields',layoutFields);renderFields('morefields',otherFields);
+  $('codes').value=run().pendingCodes;$('batchmsg').textContent='';
+  renderRules();renderData();
+}
+function closeWell(focus=false){
+  if(!S.selected)return;
+  const w=S.selected,editor=$('wellDialog'),host=editor.closest('.wellEditRow');
+  editor.hidden=true;
+  if(host){$('wellParking').append(editor);host.remove();}
+  const button=$('plate').querySelector('[data-w="'+w+'"]');
+  button?.setAttribute('aria-expanded','false');S.selected='';
+  if(focus)button?.focus();
+}
+function editWell(w){
+  closeQuick();closeWell();
+  const button=$('plate').querySelector('[data-w="'+w+'"]');
+  if(!button)return;
+  const c=controlAt(w),v=item(w),row=document.createElement('tr'),cell=document.createElement('td');
+  S.selected=w;row.className='wellEditRow';cell.colSpan=13;row.append(cell);
+  button.closest('tr').after(row);cell.append($('wellDialog'));
+  $('wellDialog').hidden=false;button.setAttribute('aria-expanded','true');
+  $('welltitle').textContent='Pocillo '+w;
+  $('wellType').value=kindOf(c);$('wellod').value=v.od;
+  $('manualResult').value=assayFamily()==='manual'?currentManualResult(w):'';
+  $('wellMove').hidden=!c;$('wellerr').textContent='';
+  updateWellFields();updateColorEditor(run().colors[w]||'');displayBandOrigin(w);
+  $('wellType').focus();
+}
+function planWellAssignment(w,kind,code){
+  const r=run(),old=controlAt(w);
+  const roles=activeRoles().slice(),map=r.map.slice(),labels=r.labels.slice(),i=map.indexOf(w);
+  if(kind&&!(kind in kindLabels))throw Error('Selecciona el uso del pocillo.');
+  if(kind){
+    const role=kind===kindOf(old)?old:nextRole(kind,roles);
+    if(i<0){roles.push(role);map.push(w);labels.push(code);}
+    else{roles[i]=role;labels[i]=code;}
+  }else if(i>=0){roles.splice(i,1);map.splice(i,1);labels.splice(i,1);}
+  const id=kind?'':code;
+  if(id)checkCode(id,labels);
+  const otherIds=Object.entries(r.wells).filter(([pos])=>pos!==w).map(([,v])=>v.id);
+  checkLabels(labels,{...profile(),controls:roles},[...otherIds,id]);
+  return {roles,map,labels};
+}
+function nextRole(kind,roles){
+  const preferred=kind!=='CI'&&profile().controls.find(r=>kindOf(r)===kind&&!roles.includes(r));
+  if(preferred)return preferred;
+  for(let i=1;i<=96;i++){
+    const role=kind+(i===1&&['CP','CN','CI'].includes(kind)?'':i);
+    if(!roles.includes(role))return role;
+  }
+  throw Error('La placa está completa.');
+}
+function updateWellFields(){
+  const w=S.selected,kind=$('wellType').value,c=controlAt(w);
+  const code=$('wellcode');
+  code.value=kind===kindOf(c)?(labelAt(w)||item(w).id):kind?(kindLabels[kind]||''):'';
+  code.maxLength=kind?16:32;
+  $('wellCodeCaption').textContent=kind?'Rótulo del control':'Código de muestra';
+  $('wellhelp').textContent=kind&&item(w).id?'Al guardar, este control reemplazará la muestra '+item(w).id+' en '+w+'.':kind?'La lectura se conserva en este pocillo.':'Deja el código y la DO en blanco si el pocillo está libre.';
+  $('manualResultRow').hidden=Boolean(kind)||assayFamily()!=='manual';
+}
+$('wellType').onchange=()=>{updateWellFields();updateColorEditor($('wellColors').dataset.chosen);$('wellerr').textContent='';};
+$('wellCancel').onclick=()=>closeWell(true);
+$('wellForm').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closeWell(true);}};
+let quick=null;
+function closeQuick(focus=false){
+  if(!quick)return;
+  const {button,input}=quick;quick=null;
+  $('quickMenu').hidden=true;input.remove();button.hidden=false;
+  button.setAttribute('aria-expanded','false');
+  if(focus)button.focus();
+}
+function positionQuick(){
+  if(!quick)return;
+  const menu=$('quickMenu'),anchor=quick.input.getBoundingClientRect(),gap=4;
+  const limit=document.documentElement.clientWidth-menu.offsetWidth-6;
+  menu.style.left=Math.max(6,Math.min(anchor.left,limit))+'px';
+  const below=anchor.bottom+gap,above=anchor.top-menu.offsetHeight-gap;
+  menu.style.top=(below+menu.offsetHeight<=window.innerHeight||above<6?below:above)+'px';
+  const grid=quick.input.closest('.wellgrid').getBoundingClientRect();
+  menu.style.visibility=anchor.bottom<0||anchor.top>window.innerHeight||anchor.right<=grid.left||anchor.left>=grid.right?'hidden':'visible';
+}
+function beginQuick(w){
+  closeWell();closeQuick();
+  const button=$('plate').querySelector('[data-w="'+w+'"]');
+  if(!button)return;
+  const input=document.createElement('input'),original=labelAt(w)||item(w).id;
+  input.className='quickInput';input.type='text';input.maxLength=32;input.autocomplete='off';input.enterKeyHint='done';
+  input.setAttribute('aria-label','Código o control de '+w);input.setAttribute('aria-describedby','quickError');
+  input.value=original;input.placeholder='Código';
+  button.after(input);button.hidden=true;button.setAttribute('aria-expanded','true');
+  quick={w,button,input,original};$('quickError').hidden=true;$('quickMenu').hidden=false;
+  input.focus();input.select();positionQuick();
+}
+function quickChange(kindChoice){
+  const {w,input,original}=quick,typed=input.value.trim(),prior=kindOf(controlAt(w));
+  const internal=isInternalLabel(typed),alias=typed.match(/^(CN|CP|CO|CC)(\d{0,2})$/i);
+  let kind=kindChoice,code=typed;
+  if(kind===undefined){
+    if(typed===original)return false;
+    kind=internal?'CI':alias?alias[1].toUpperCase().replace('CO','CC'):'';
+    if(kind)code=kindLabels[kind]+(alias?.[2]||'');
+  }else if(kind){
+    code=kind===prior?labelAt(w):kindLabels[kind];
+  }else if((typed===original&&prior)||alias||internal){code='';}
+  if(kind===prior&&code===original)return false;
+  const change=planWellAssignment(w,kind,code),r=run(),od=item(w).od;
+  Object.assign(r,change);storeWell(w,kind?'':code,od);
+  if(kind!==prior)delete r.colors[w];
+  if(r.manualResults)delete r.manualResults[w];
+  return true;
+}
+function finishQuick(kind,focus=false){
+  if(!quick)return true;
+  const {w,input}=quick;
+  try{
+    const changed=quickChange(kind);
+    closeQuick();if(changed)renderData();
+    if(focus)$('plate').querySelector('[data-w="'+w+'"]')?.focus();
+    return true;
+  }catch(err){
+    const box=$('quickError');box.textContent=err.message;box.hidden=false;
+    input.setAttribute('aria-invalid','true');input.focus();positionQuick();return false;
+  }
+}
+$('quickMenu').onclick=e=>{
+  if(!quick)return;
+  const action=e.target.closest('[data-quick-kind]');
+  if(action){finishQuick(action.dataset.quickKind,true);return;}
+  if(e.target.closest('#quickDetails')){
+    const w=quick.w;if(finishQuick())editWell(w);
+  }
+};
+document.addEventListener('keydown',e=>{
+  if(!quick||e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();closeQuick(true);return;}
+  if(e.target!==quick.input)return;
+  if(e.key==='Enter'){e.preventDefault();finishQuick(undefined,true);}
+  if(e.key==='Tab'){
+    if(!finishQuick(undefined,true))e.preventDefault();
+  }
+  if(e.key==='ArrowDown'){e.preventDefault();$('quickMenu').querySelector('button').focus();}
+});
+document.addEventListener('click',e=>{
+  if(!quick||e.target===quick.input||$('quickMenu').contains(e.target))return;
+  if(!finishQuick()){e.preventDefault();e.stopImmediatePropagation();}
+},true);
+document.addEventListener('scroll',positionQuick,true);
+window.addEventListener('resize',positionQuick);
+function storeWell(w,id,od){
+  if(!id&&!od) delete run().wells[w];
+  else run().wells[w]={id,od};
+}
+function checkCode(code,labels=run().labels) {
+  if(!code || code.length>32 || /[\u0000-\u001f\u007f]/.test(code)) throw Error('Cada código debe ocupar una sola celda y tener de 1 a 32 caracteres.');
+  if(isInternalLabel(code))return;
+  if(Object.hasOwn(ctrlName,code.toUpperCase())||labels.some(s=>s.toUpperCase()===code.toUpperCase()))throw Error('El código «'+code+'» está reservado para un control.');
+}
+function assignCodes(){
+  const lines=run().pendingCodes.split(/\r\n|\n|\r/).filter(s=>s.trim());
+  if(!lines.length)throw Error('Escribe o pega al menos un código.');
+  const available=addresses.filter(w=>!controlAt(w)&&!item(w).id);
+  const hasReading=w=>item(w).od||hasBandRecord(w);
+  const free=[...available.filter(hasReading),...available.filter(w=>!hasReading(w))];
+  const explicit=lines.some(line=>line.includes('\t')), updates=new Map();
+  if(!explicit&&lines.length>free.length)throw Error('Hay '+free.length+' pocillos disponibles para '+lines.length+' códigos.');
+  for(const [i,line] of lines.entries()){
+    const fields=line.split('\t').map(s=>s.trim());
+    if(explicit&&fields.length!==2)throw Error('Usa dos columnas en cada línea: pocillo y código.');
+    const w=explicit?fields[0].toUpperCase():free[i], id=fields[explicit?1:0];
+    if(!available.includes(w)||updates.has(w))throw Error('El pocillo '+(w||'vacío')+' es inválido, está ocupado o se repite.');
+    checkCode(id);
+    updates.set(w,id);
+  }
+  const wells={...run().wells};
+  for(const [w,id] of updates)wells[w]={id,od:item(w).od};
+  Object.assign(run(),withInternalControls({wells}));
+  run().pendingCodes='';$('codes').value='';renderData();
+  return updates.size+' '+(updates.size===1?'pocillo asignado':'pocillos asignados')+'.';
+}
+function parseReadings(raw,mode){
+  const lines=String(raw??'').replace(/\r\n?/g,'\n').split('\n');
+  if(lines.at(-1)==='')lines.pop();
+  const updates=new Map();
+  function add(w,text){
+    const od=text.trim();
+    if(!od)return;
+    if(!validReading(od))throw Error('DO no válida en '+w+': '+od+'.');
+    if(updates.has(w))throw Error('El pocillo '+w+' aparece dos veces.');
+    if(item(w).od!==''&&!sameReading(item(w).od,od))throw Error(w+' ya tiene otra lectura. Edítala desde el mapa.');
+    updates.set(w,od);
+  }
+  if(mode==='matrix'){
+    const origin=lines[0]?.trim().match(/^Inicio\s+([A-H])(1[0-2]|[1-9])$/i);
+    if(origin)lines.shift();
+    const grid=lines.map(line=>line.split('\t').map(x=>x.trim()));
+    if(!grid.length)throw Error('Pega una matriz con lecturas.');
+    const rowName=t=>/^[A-H]$/i.test(t), columnName=t=>/^(?:[1-9]|1[0-2])$/.test(t);
+    const first=grid[0];
+    // Numeric measurements in a full unlabelled plate can themselves look like column headings.
+    const corner=/^(?:|Pocillo|Fila|Columna)$/i.test(first[0]);
+    const heading=corner?first.slice(1):first;
+    const hasHeading=!origin&&heading.length>0&&heading.every(columnName)&&
+      (corner||grid.length===9||grid.slice(1).every(row=>rowName(row[0])));
+    let cols=hasHeading?heading.map(Number):null;
+    if(hasHeading){
+      if(new Set(cols).size!==cols.length)throw Error('Los encabezados de columna se repiten.');
+      grid.shift();
+    }
+    if(!grid.length)throw Error('Faltan las filas de datos.');
+    const rowLabels=grid.every(row=>rowName(row[0]));
+    const rowIds=rowLabels?grid.map(row=>row.shift().toUpperCase()):null;
+    if(rowIds&&new Set(rowIds).size!==rowIds.length)throw Error('Los encabezados de fila se repiten.');
+    const nr=grid.length,nc=grid[0].length;
+    if(nr>8||nc<1||nc>12||grid.some(row=>row.length!==nc))throw Error('Comprueba las filas y las tabulaciones de la matriz.');
+    if(cols&&cols.length!==nc)throw Error('No coinciden las columnas de datos y sus encabezados.');
+    if(!origin&&((!cols&&nc!==12)||(!rowIds&&nr!==8)))throw Error('Para una matriz parcial, incluye los encabezados de fila y columna o añade una primera línea como «Inicio A5».');
+    const r0=origin?rows.indexOf(origin[1].toUpperCase()):0, c0=origin?Number(origin[2]):1;
+    if((!rowIds&&r0+nr>8)||(!cols&&c0+nc-1>12))throw Error('La matriz sobrepasa los límites A1–H12.');
+    for(const [r,line] of grid.entries()){
+      for(const [c,od] of line.entries())add((rowIds?rowIds[r]:rows[r0+r])+(cols?cols[c]:c0+c),od);
+    }
+  }else{
+    const records=lines.filter(s=>s.trim());
+    if(records.length&&/^(?:pocillo|pozo|well)\s*[;\t ]+\s*(?:DO|OD|lectura|densidad [oó]ptica)$/i.test(records[0].trim()))records.shift();
+    records.forEach((s,i)=>{
+      const m=s.trim().match(/^([A-H](?:[1-9]|1[0-2]))(?:\s+|\s*;\s*)([<>]?[^\S\r\n]*\S+)$/i);
+      if(!m)throw Error('Revisa la línea '+(i+1)+'. Usa pocillo y DO, por ejemplo A1 seguido de un espacio y 0,045.');
+      add(m[1].toUpperCase(),m[2]);
+    });
+  }
+  if(!updates.size)throw Error('No se encontraron lecturas.');
+  return {updates,skipped:0};
+}
+function readingFormat(){
+  const format=$('readFormat').value, matrix=format==='matrix', paste=matrix||format==='list';
+  $('pasteFields').hidden=!paste;
+  $('readSubmit').textContent=paste?'Aplicar lecturas':format==='stored'?'Abrir bandas':'Continuar';
+  $('readHelp').textContent=matrix?'Pega un bloque completo de 8 × 12 o una tabla parcial con letras de fila y números de columna. Para un recorte sin encabezados, añade una primera línea con el origen, por ejemplo «Inicio A5». Mantén las tabulaciones y las casillas vacías.':'Una línea por pocillo. Separa el pocillo y su DO con una tabulación, un espacio o un punto y coma.';
+  $('readText').placeholder=matrix?'Inicio A5\n0,069\t0,085\n0,089\t0,081':'A1   0,045\nB1   0,052';
+  $('readerr').textContent='';
+}
+function checkLabels(labels,p={...profile(),controls:activeRoles()},sampleIds=entries().map(w=>item(w).id),restoring=false){
+  if(!Array.isArray(labels)||labels.length!==p.controls.length)throw Error('Revisa los rótulos de los controles.');
+  const names=labels.map(s=>{
+    if(typeof s!=='string'||!s.trim()||s.length>16)throw Error('Cada control necesita un rótulo de 1 a 16 caracteres.');
+    return s.trim().toUpperCase();
+  });
+  const samples=new Set(sampleIds.map(id=>id.toUpperCase()));
+  for(const [i,name] of names.entries()){
+    const role=p.controls[i], previous=names.indexOf(name);
+    if(samples.has(name))throw Error('El rótulo «'+name+'» ya identifica una muestra.');
+    if(previous<i&&kindOf(role)!==kindOf(p.controls[previous]))throw Error('Los controles de distinto tipo requieren rótulos distintos.');
+    if(!p.record){
+      const reserved=isInternalLabel(name)?'CI':name==='CO'?'CC':/^(CN|CP|CC|OT)\d*$/.test(name)?kindOf(name):'';
+      if(reserved&&reserved!==kindOf(role)&&!restoring)throw Error('El rótulo «'+name+'» corresponde a otro tipo de control.');
+    }
+  }
+}
+function relocate(newMap){
+  if(newMap.length!==activeRoles().length||new Set(newMap).size!==newMap.length||newMap.some(w=>!addresses.includes(w)))throw Error('Selecciona un pocillo distinto para cada control.');
+  const old=run().map, data=Object.fromEntries(Object.entries(run().wells).map(([w,v])=>[w,{...v}]));
+  // Follow each chain of moved controls. Move a displaced sample to its released well.
+  for(const start of old.filter(w=>!newMap.includes(w))){
+    let end=start;while(old.includes(end))end=newMap[old.indexOf(end)];
+    const sample=item(end).id;
+    if(sample)data[start]={id:sample,od:item(start).od};
+  }
+  for(const w of newMap){if(data[w])data[w].id='';}
+  for(const [w,v] of Object.entries(data)){if(!v.od&&!v.id)delete data[w];}
+  return data;
+}
+let posEdits={};
+function showPositions(){
+  posEdits={};
+  const displayRoles=activeRoles().slice().sort((a,b)=>addresses.indexOf(run().map[activeRoles().indexOf(a)])-addresses.indexOf(run().map[activeRoles().indexOf(b)]));
+  $('posfields').innerHTML=displayRoles.map(c=>{
+    const i=activeRoles().indexOf(c);
+    return '<fieldset><legend>'+esc(controlDescription(c))+'</legend><div class="controlRow"><label>Rótulo<input data-label="'+i+'" maxlength="16" value="'+esc(run().labels[i])+'"></label><label>Pocillo<select data-position="'+i+'">'+addresses.map(w=>'<option '+(w===run().map[i]?'selected':'')+'>'+w+'</option>').join('')+'</select></label><label>DO<input data-posod="'+i+'" inputmode="decimal" value="'+esc(item(run().map[i]).od)+'"></label></div></fieldset>';
+  }).join('');
+  $('poserr').textContent='';$('posDialog').showModal();
+}
+$('posfields').oninput=e=>{if(e.target.hasAttribute('data-posod')){const i=e.target.dataset.posod,w=$('posfields').querySelector('[data-position="'+i+'"]').value;posEdits[w]=e.target.value.trim();}};
+$('posfields').onchange=e=>{
+  if(!e.target.hasAttribute('data-position'))return;
+  const w=e.target.value;
+  $('posfields').querySelector('[data-posod="'+e.target.dataset.position+'"]').value=posEdits[w]??item(w).od;
+};
+$('wellMove').onclick=()=>{closeWell();showPositions();};
+document.addEventListener('click',e=>{
+  const kit=e.target.closest('[data-kit]'), well=e.target.closest('[data-w]'), close=e.target.closest('[data-close]');
+  if(kit && kit.dataset.kit!==S.key){S.key=kit.dataset.kit;renderAll();}
+  if(well){if(well.classList.contains('well'))beginQuick(well.dataset.w);else editWell(well.dataset.w);}
+  if(close)close.closest('dialog').close();
+});
+document.addEventListener('input',e=>{
+  const key=e.target.dataset.field;
+  if(key){run().meta[key]=e.target.value;const q=quality();renderQuality(q);showCalculation(q);renderResults(q);renderPaper(q);}
+});
+$('codes').oninput=()=>{run().pendingCodes=$('codes').value;$('batchmsg').textContent='';};
+$('assign').onclick=()=>{
+  const box=$('batchmsg');try{box.textContent=assignCodes();box.className='notice';}catch(e){box.textContent=e.message;box.className='error';}
+};
+$('wellForm').onsubmit=e=>{
+  e.preventDefault();
+  const w=S.selected;if(!w)return;
+  const r=run(),old=controlAt(w),od=$('wellod').value.trim();
+  let kind=$('wellType').value,code=$('wellcode').value.trim();
+  if(!kind&&isInternalLabel(code)){kind='CI';code='CI';}
+  try{
+    if(od&&!validReading(od))throw Error('Ingresa una DO numérica con un máximo de 6 decimales.');
+    const assignment=planWellAssignment(w,kind,code),id=kind?'':code;
+    const value=$('manualResult').value;
+    if(!kind&&assayFamily()==='manual'&&value&&(old||!id||!od||quality().state!=='manual'||expired()))throw Error('Completa el código, la DO y los controles del kit antes de registrar el resultado.');
+    Object.assign(r,assignment);
+    storeWell(w,id,od);
+    const tint=$('wellColors').dataset.chosen;
+    if(tint)r.colors[w]=tint;else delete r.colors[w];
+    if(assayFamily()==='manual'){
+      r.manualResults??={};
+      if(!kind&&value&&manualOutcomes.includes(value))r.manualResults[w]={value,context:resultContext(w)};
+      else delete r.manualResults[w];
+    }
+    closeWell();renderData();$('plate').querySelector('[data-w="'+w+'"]')?.focus();
+  }catch(err){$('wellerr').textContent=err.message;}
+};
+$('positions').onclick=showPositions;
+$('posForm').onsubmit=e=>{
+  e.preventDefault();
+  const all=activeRoles().map((_,i)=>$('posfields').querySelector('[data-position="'+i+'"]').value);
+  try{
+    const labels=activeRoles().map((_,i)=>$('posfields').querySelector('[data-label="'+i+'"]').value.trim());
+    checkLabels(labels);
+    const updated=relocate(all);
+    for (const [w,od] of Object.entries(posEdits)){
+      if(od&&!validReading(od))throw Error('DO no válida en '+w+'.');
+      const id=updated[w]?.id||'';
+      if(id||od)updated[w]={id,od};else delete updated[w];
+    }
+    run().map=all;run().labels=labels;run().wells=updated;$('posDialog').close();renderData();
+  }catch(err){$('poserr').textContent=err.message;}
+};
+$('readings').onclick=()=>{$('readFormat').value='list';$('readText').value='';readingFormat();$('readDialog').showModal();};
+$('readFormat').onchange=readingFormat;
+$('readForm').onsubmit=e=>{
+  e.preventDefault();
+  try{
+    const format=$('readFormat').value;
+    if(format==='stored'){
+      $('readDialog').close();
+      reviewStoredBands();
+      return;
+    }
+    const {updates,skipped}=parseReadings($('readText').value,format);
+    for(const [w,od] of updates)storeWell(w,item(w).id,od);
+    $('readDialog').close();renderData();
+    $('batchmsg').className='notice';$('batchmsg').textContent=updates.size+' lecturas cargadas.'+(skipped?' Se omitieron '+skipped+' valores de pocillos sin asignar.':'');
+  }catch(err){$('readerr').textContent=err.message;}
+};
+$('reset').onclick=()=>{$('newmsg').textContent='Se reemplazará la ficha abierta de '+profile().kit+'. Guarda una copia editable si deseas conservarla.';$('newDialog').showModal();};
+$('backupReset').onclick=()=>downloadApp(true);
+$('newForm').onsubmit=e=>{e.preventDefault();S.drafts[S.key]=fresh(S.key);$('newDialog').close();renderAll();};
+$('offline').onclick=()=>downloadApp(false);$('save').onclick=()=>downloadApp(true);
+$('openExtension').onclick=()=>{
+  if(location.protocol==='file:')$('extDownload').href=kitOnline+'/extension-elisa.zip';
+  $('extGuide').showModal();
+};
+$('print').onclick=()=>{renderPaper(quality());window.print();};
+window.addEventListener('beforeprint',()=>renderPaper(quality()));
+function scanControlOptions(text,w=''){
+  const n=String(text||'').trim().toUpperCase();
+  if(!n)return [];
+  const roles=activeRoles();
+  if(isInternalLabel(n))return kindOf(controlAt(w))==='CI'?[controlAt(w)]:[];
+  const matches=roles.filter((role,i)=>run().labels[i].trim().toUpperCase()===n);
+  if(matches.length)return matches;
+  if(roles.includes(n))return [n];
+  const alias=n.match(/^(CO|CC|CN|CP)(?:[- ]?(\d+))?$/);
+  if(!alias)return [];
+  const kind=alias[1]==='CO'?'CC':alias[1];
+  return roles.filter(role=>kindOf(role)===kind&&(!alias[2]||role===kind+alias[2]));
+}
+function scanControl(text,w=''){
+  const options=scanControlOptions(text,w);
+  return options.includes(controlAt(w))?controlAt(w):(options[0]||'');
+}
+const wellToken=s=>String(s||'').toUpperCase().replace(/:$/,'');
+// Prepare the complete change before replacing any live data.
+function planScan(selected){
+  if(!selected.length)throw Error('Selecciona al menos una fila para aplicar.');
+  const roles=activeRoles(), newMap=run().map.slice(), seen=new Set(), reservations=new Map();
+  const proposals=selected.map(r=>{
+    const w=wellToken(String(r.w||'').trim());
+    if(!addresses.includes(w)||seen.has(w))throw Error('Pocillo inválido o repetido: '+(w||'vacío')+'.');
+    seen.add(w);
+    // The raw text around a reader value is never a specimen identifier.
+    const id=r.readingOnly&&!r.idEdited?'':String(r.id||'').trim();
+    const od=String(r.od??'').trim();
+    if(!id&&!od)throw Error('Falta el código o la DO en '+w+'.');
+    if(od&&!validReading(od))throw Error('Revisa la DO de '+w+' antes de aplicar.');
+    return {w,id,od,options:scanControlOptions(id,w),role:''};
+  });
+  function reserve(proposal,role){
+    if(reservations.has(role))throw Error('El mismo control aparece en '+reservations.get(role)+' y '+proposal.w+'.');
+    reservations.set(role,proposal.w);
+    proposal.role=role;
+    newMap[roles.indexOf(role)]=proposal.w;
+  }
+  // Keep the two cutoff wells independent, even when both display the identical label "Co".
+  for(const p of proposals)if(p.options.length===1)reserve(p,p.options[0]);
+  const repeated=proposals.filter(p=>p.options.length>1);
+  for(const p of repeated){
+    const current=controlAt(p.w);
+    if(p.options.includes(current)&&!reservations.has(current))reserve(p,current);
+  }
+  const targets=new Set(proposals.filter(p=>p.options.length).map(p=>p.w));
+  const unmatched=repeated.filter(p=>!p.role).sort((a,b)=>addresses.indexOf(a.w)-addresses.indexOf(b.w));
+  for(const p of unmatched){
+    const choices=p.options.filter(role=>!reservations.has(role));
+    if(!choices.length)throw Error('Hay más filas con el rótulo «'+p.id+'» que controles disponibles.');
+    // Prefer a replicate displaced by another control, then the first unused replicate.
+    const displaced=choices.find(role=>targets.has(run().map[roles.indexOf(role)]));
+    reserve(p,displaced||choices[0]);
+  }
+  if(new Set(newMap).size!==roles.length)throw Error('Dos controles ocuparían el mismo pocillo. Corrige los rótulos y posiciones en la revisión.');
+  const data=relocate(newMap);
+  for(const {w,id,od,role} of proposals){
+    const v=data[w]||{id:'',od:''};
+    if(!role&&id){
+      if(newMap.includes(w))throw Error(w+' está reservado a un control. Revisa la posición o edita el mapa de controles.');
+      checkCode(id);
+      if(v.id&&v.id!==id&&v.od&&!od)throw Error('La muestra de '+w+' ya tiene DO. Verifica también la lectura antes de cambiar el código.');
+      v.id=id;
+    }
+    if(od)v.od=od;
+    if(v.id||v.od)data[w]=v;
+  }
+  return withInternalControls({map:newMap,wells:data});
+}
+function annotateReadingAnomalies(cells, controlWells = [], fixedDecimals = true) {
+  const controls = new Set(controlWells);
+  const readings = cells.map((cell, i) => {
+    const literal = String(cell.od ?? '').trim();
+    const match = /^[+-]?\d*[.,](\d+)$/.exec(literal);
+    if (!match) return null;
+    const value = Math.abs(Number(literal.replace(',', '.')));
+    if (!Number.isFinite(value)) return null;
+    return {i, value, places: match[1].length, control: controls.has(cell.w), reliable: !cell.ambiguous};
+  });
+  const valid = readings.filter(Boolean);
+  const byPlaces = new Map();
+  for (const row of valid) byPlaces.set(row.places, (byPlaces.get(row.places) || 0) + 1);
+  const ranked = [...byPlaces.entries()].sort((a, b) => b[1] - a[1]);
+  const typicalPlaces = ranked.length && ranked[0][1] >= 3 && ranked[0][1] >= 0.7 * valid.length
+    ? ranked[0][0] : null;
+  function percentile(sorted, fraction) {
+    const pos = (sorted.length - 1) * fraction, i = Math.floor(pos);
+    return sorted[i] + (sorted[Math.ceil(pos)] - sorted[i]) * (pos - i);
+  }
+  function extreme(row) {
+    if (row.control) return false;
+    const peers = valid.filter(p => p.i !== row.i && !p.control && p.reliable
+      && (typicalPlaces === null || p.places === typicalPlaces)).map(p => p.value).sort((a, b) => a - b);
+    if (peers.length < 2) return false;
+    const median = percentile(peers, 0.5);
+    const resolution = 10 ** -(typicalPlaces ?? row.places);
+    if (peers.length < 4) {
+      // Two or three similar neighbors are enough only for a very large discrepancy.
+      const max = peers.at(-1), min = peers[0];
+      return max - min <= Math.max(0.5 * median, 5 * resolution)
+        && row.value > 20 * Math.max(max, 3 * resolution);
+    }
+    const upper = percentile(peers, 0.9);
+    const deviations = peers.map(v => Math.abs(v - median)).sort((a, b) => a - b);
+    return row.value > 5 * Math.max(upper, 3 * resolution)
+      && row.value - median > Math.max(14 * percentile(deviations, 0.5), 40 * resolution);
+  }
+  return cells.map((cell, i) => {
+    const row = readings[i];
+    if (!row) return {...cell};
+    const notes = [];
+    if (fixedDecimals && typicalPlaces !== null && row.places !== typicalPlaces)
+      notes.push('Verificar los decimales en el original');
+    if (extreme(row)) notes.push('Verificar la primera cifra en el original');
+    return notes.length ? {...cell, ambiguous: true, reason: [cell.reason, ...notes].filter(Boolean).join(' · ')} : {...cell};
+  });
+}
+
+const scanState={epoch:0,suggestions:[],url:'',working:false};
+function stopScan(){
+  scanState.aiAbort?.abort();
+  if(scanState.url)URL.revokeObjectURL(scanState.url);
+  resetDualReview();
+  scanState.epoch++;
+  $('scanCheck').hidden=true;
+  Object.assign(scanState,{firstRead:null,secondRead:null,originalBlob:null,originalTall:false,mobileCapture:null,autoTransfer:false,aiAbort:null,aiBlob:null,aiResult:null,aiRects:null,rawCanvas:null,url:'',suggestions:[],working:false,fromStored:false});
+  $('applyHint').textContent='';
+}
+function showScan(mode){
+  stopScan();
+  $('scanKit').textContent='Ficha de destino · '+profile().kit;
+  $('scanErr').textContent=$('scanStatus').textContent='';
+  $('scanReview').hidden=$('scanPreview').hidden=$('aiSwitch').hidden=$('aiRetry').hidden=true;
+  $('scanApply').disabled=true;$('scanRows').innerHTML='';
+  $('scanImg').classList.remove('zoom');$('scanZoom').textContent='Ampliar imagen';$('scanImg').removeAttribute('src');
+  const offline=mode==='image'&&typeof location!=='undefined'&&location.protocol==='file:';
+  $('aiOnline').hidden=!offline;
+  $('scanHeading').textContent=mode==='stored'?'Revisar lecturas guardadas':'Revisar imagen';
+  if(offline)$('scanStatus').textContent='Para subir una imagen, abre el aplicativo en línea.';
+  $('scanDialog').showModal();
+}
+function scanNote(r){
+  const c=controlAt(r.w), old=item(r.w),notes=[];
+  if(r.bands&&scanState.dualMethod==='raw'&&old.od&&!sameStoredBands(run().bandsByWell[scanState.fromStored?r.sourceWell:r.w],r.bands['450'].od,r.bands['620'].od))
+    notes.push('La DO anterior '+doText(old.od)+' quedará pendiente al guardar estas bandas.');
+  if(r.reason)notes.push(r.reason);
+  else if(r.ambiguous)notes.push('Revisar texto: '+r.raw);
+  else if(r.weak)notes.push('Verificar caracteres');
+  if(c)notes.push(labelAt(r.w));
+  else if(old.id)notes.push(old.id);
+  if(old.od&&r.od&&!sameReading(old.od,r.od))notes.push('DO actual '+doText(old.od));
+  if(!c&&!old.id&&!r.id&&r.od)notes.push('Identificar después');
+  const newCtrl=scanControl(r.id||'',r.w);
+  if(newCtrl && run().map[activeRoles().indexOf(newCtrl)]!==r.w)notes.push('Reubica control');
+  if(old.id && r.id && r.id!==old.id)notes.push('Cambia identificación');
+  return notes.join(' · ')||'';
+}
+function reviewRepetitions(){
+  const codes=plateCodes();
+  if(scanState.fromStored)for(const r of scanState.suggestions)if(r.take&&r.sourceWell!==r.w)codes.delete(r.sourceWell);
+  for(const r of scanState.suggestions){
+    if(!addresses.includes(r.w)||controlAt(r.w))continue;
+    if(isInternalLabel(r.id)){codes.delete(r.w);continue;}
+    if(r.idEdited||(scanState.fromStored&&r.take&&r.sourceWell!==r.w)||(!r.readingOnly&&r.id&&!scanControlOptions(r.id).length))codes.set(r.w,r.id);
+  }
+  return repetitionLabels(codes);
+}
+function updateReviewRepeats(){
+  const labels=reviewRepetitions();
+  const body=$(scanState.dual?'dualRows':'scanRows');
+  for(const badge of body.querySelectorAll('[data-repeat]')){
+    const r=scanState.suggestions[Number(badge.dataset.repeat)];
+    badge.textContent=labels.get(r.w)||'';
+  }
+}
+function scanCount(){
+  const n=scanState.suggestions.filter(r=>r.take).length;
+  $('scanCount').textContent=n+' de '+scanState.suggestions.length+' seleccionadas';
+  const needsOrder=scanState.dual&&!scanState.dualOrder;
+  $('scanApply').disabled=scanState.working||needsOrder||!n;
+  $('applyHint').textContent=needsOrder?'Elige el orden de las bandas.':!n?'Marca al menos un pocillo para aplicar.':
+    scanState.dual&&scanState.dualMethod==='raw'?n+' seleccionados · ambas lecturas':n+' seleccionados';
+  updateReviewRepeats();
+}
+function filterScanRows(){
+  if(scanState.dual){filterDualRows();return;}
+  [...$('scanRows').querySelectorAll('tr')].forEach(tr=>{
+    const r=scanState.suggestions[Number(tr.dataset.index)];
+    tr.hidden=$('scanOnly').checked&&r.take;
+  });
+}
+$('scanOnly').onchange=filterScanRows;
+function renderScanRows(){
+  $('scanRows').innerHTML=scanState.suggestions.map((r,i)=>'<tr data-index="'+i+'" data-uncertain="'+(r.ambiguous||r.weak?'yes':'no')+'"><td><input aria-label="Usar fila '+(i+1)+'" data-skey="take" type="checkbox" '+(r.take?'checked':'')+'></td>'+[
+    ['w','Pocillo',r.w,3],['id','Código o control',r.id,32],['od','DO',r.od,14]
+  ].map(([k,t,v,len])=>'<td><input aria-label="'+t+' fila '+(i+1)+'" data-skey="'+k+'" maxlength="'+len+'" '+(k==='od'?'inputmode="decimal"':'')+' value="'+esc(v)+'" placeholder="'+esc(k==='id'?(labelAt(r.w)||item(r.w).id||'Código'):'')+'">'+(k==='id'?'<small class="repeatLabel" data-repeat="'+i+'"></small>':'')+'</td>').join('')+'<td>'+(r.thumb?'<img class="scanThumb" src="'+r.thumb+'" alt="Recorte original de '+esc(r.w)+'">':'—')+'</td><td data-note>'+esc(scanNote(r))+'</td></tr>').join('');
+  scanCount();filterScanRows();
+}
+function sourceCrop(rect){
+  if(!rect||!scanState.rawCanvas)return '';
+  const out=document.createElement('canvas'),ctx=out.getContext('2d');
+  const factor=Math.min(2,200/rect.width,70/rect.height);
+  out.width=Math.max(1,Math.round(rect.width*factor));out.height=Math.max(1,Math.round(rect.height*factor));
+  ctx.drawImage(scanState.rawCanvas,rect.x,rect.y,rect.width,rect.height,0,0,out.width,out.height);
+  return out.toDataURL('image/png');
+}
+function showCandidates(list,format,emptyMessage){
+  resetDualReview();
+  const all=annotateReadingAnomalies(list,run().map);$('scanOnly').checked=false;
+  scanState.suggestions=all.map(r=>({...r,id:r.id||'',od:r.od||'',thumb:sourceCrop(r.rect),take:!!r.w&&!r.ambiguous&&!r.weak&&Boolean(r.od||r.id)}));
+  $('scanStatus').textContent=format+(all.length?' · '+all.length+' para revisar.':'');
+  $('scanReview').hidden=false;$('scanErr').textContent=all.length?'':emptyMessage||'Revisa que la tabla sea legible en la imagen.';
+  renderScanRows();
+}
+$('scanRows').oninput=e=>{
+  const k=e.target.dataset.skey;if(!k)return;
+  const tr=e.target.closest('tr'),r=scanState.suggestions[Number(tr.dataset.index)];
+  if(k==='take')r.take=e.target.checked;
+  else{r[k]=e.target.value;if(k==='id')r.idEdited=true;r.take=true;tr.querySelector('[type=checkbox]').checked=true;}
+  tr.querySelector('[data-note]').textContent=scanNote(r);scanCount();
+};
+$('scanAdd').onclick=()=>{scanState.suggestions.push({w:'',id:'',od:'',raw:'',take:true});renderScanRows();$('scanRows').lastElementChild.querySelector('[data-skey=w]').focus();};
+// Detect a reader sheet with 12 data columns, row labels, and two readings within each of 8 row bands.
+// "upper"/"lower" identify locations on paper; the wavelengths themselves are read from the report.
+function detectDualGeometry(image){
+  const {width:iw,height:ih,data}=image||{},channels=data?.length/(iw*ih);
+  if(![1,3,4].includes(channels)||iw<260||ih<120)return null;
+  const factor=Math.min(1,1220/Math.max(iw,ih));
+  const W=Math.round(iw*factor),H=Math.round(ih*factor),sx=iw/W,sy=ih/H;
+  const gray=new Uint8Array(W*H),hist=new Uint32Array(256);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const orig=(Math.min(ih-1,Math.floor((y+.5)*sy))*iw+Math.min(iw-1,Math.floor((x+.5)*sx)))*channels;
+    const v=channels===1?data[orig]:(77*data[orig]+150*data[orig+1]+29*data[orig+2])>>8;
+    gray[y*W+x]=v;hist[v]++;
+  }
+  let background=255,bright=0;for(let i=255;i>=0;i--){bright+=hist[i];if(bright>W*H*.45){background=i;break;}}
+  const threshold=Math.min(156,Math.max(62,background-82)),xx=[],yy=[];
+  // Sample ink until the cap on dense pages. The Hough threshold scales by the same factor.
+  let count=0;for(const v of gray)if(v<threshold)count++;
+  const every=Math.max(1,Math.ceil(count/145000));let ordinal=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(gray[y*W+x]<threshold&&ordinal++%every===0){xx.push(x);yy.push(y);}
+  if(xx.length<160)return null;
+  const xMid=W/2,yMid=H/2;
+  function lineCandidates(vertical,y0,y1,minSupport){
+    const av=vertical?yy:xx,bv=vertical?xx:yy,origin=vertical?yMid:xMid,n=vertical?W:H;
+    const indexes=[];for(let p=0;p<xx.length;p++)if(yy[p]>=y0&&yy[p]<=y1)indexes.push(p);
+    const margin=Math.ceil((vertical?H:W)*.12+5),bins=new Int32Array(n+2*margin+3),pool=[];
+    const span=vertical?y1-y0:W, slopeStep=Math.max(.0018,Math.min(.007,1.6/span));
+    // Test two line orientations independently so the sides can converge slightly on a photographed sheet.
+    for(let s=-.13;s<=.131;s+=slopeStep){
+      bins.fill(0);
+      for(const j of indexes){const k=Math.round(bv[j]-s*(av[j]-origin))+margin;if(k>=0&&k<bins.length)bins[k]++;}
+      for(let k=margin;k<margin+n;k++){
+        if(bins[k]<minSupport*.33/every||bins[k]<bins[k-1]||bins[k]<=bins[k+1])continue;
+        const score=bins[k]+.6*(bins[k-1]+bins[k+1]);
+        if(score>=minSupport/every)pool.push({b:k-margin,s,score});
+      }
+    }
+    pool.sort((a,b)=>b.score-a.score);
+    const out=[];
+    for(const line of pool){
+      if(out.some(p=>Math.abs(p.b-line.b)<Math.max(4,n*.0075)))continue;
+      out.push(line);if(out.length>=70)break;
+    }
+    return out.sort((a,b)=>a.b-b.b);
+  }
+  const horizontal=lineCandidates(false,0,H,W*.19);
+  // For rows: the upper (numbered) header is about half a two-reading band.
+  // For columns: the first left label column may have a different width to the 12 data columns.
+  function pickGrids(lines,n,span,headLo,headHi){
+    const results=[];
+    for(let start=1;start<lines.length-n;start++)for(let end=start+n;end<lines.length;end++){
+      const pitch=(lines[end].b-lines[start].b)/n;
+      if(pitch<8||pitch*n<span*.14)continue;
+      const tol=Math.max(2,pitch*.115),cells=[lines[start]];
+      let j=start+1,err=0;
+      for(let c=1;c<n;c++){
+        const target=lines[start].b+c*pitch;
+        while(j+1<end&&Math.abs(lines[j+1].b-target)<Math.abs(lines[j].b-target))j++;
+        const dif=Math.abs(lines[j].b-target);if(j>=end||dif>tol)break;
+        cells.push(lines[j]);j++;err+=dif/pitch;
+      }
+      if(cells.length!==n)continue;
+      cells.push(lines[end]);const slopes=cells.map(l=>l.s).sort((a,b)=>a-b),med=slopes[Math.floor(slopes.length/2)];
+      if(cells.some(l=>Math.abs(l.s-med)>.045))continue;
+      for(let k=start-1;k>=0;k--){
+        const header=(lines[start].b-lines[k].b)/pitch;
+        if(header>headHi)break;
+        if(header<headLo||Math.abs(lines[k].s-med)>.045)continue;
+        const grid=[lines[k],...cells];
+        const strengths=grid.map(l=>l.score).sort((a,b)=>a-b);
+        const rank=(strengths.reduce((a,b)=>a+b,0)/strengths.length*.62+strengths[1]*.38)*(1-err/n)/(1+.08*Math.abs(header-(n===8?.50:1.15)));
+        results.push({lines:grid,rank,pitch});
+      }
+    }
+    return results.sort((a,b)=>b.rank-a.rank).slice(0,16);
+  }
+  const hgrids=pickGrids(horizontal,8,H,.33,.74);
+  if(!hgrids.length)return null;
+  function intersection(h,v){
+    const x=(v.b+v.s*(h.b-yMid-h.s*xMid))/(1-h.s*v.s);
+    return {x,y:h.b+h.s*(x-xMid)};
+  }
+  function segmentCoverage(p,q){
+    const dx=q.x-p.x,dy=q.y-p.y,n=44,vert=Math.abs(dy)>Math.abs(dx);let hit=0;
+    for(let i=0;i<n;i++){
+      const t=(i+.5)/n, x=Math.round(p.x+t*dx),y=Math.round(p.y+t*dy);
+      for(let j=-2;j<=2;j++){const a=vert?x+j:x,b=vert?y:y+j;if(a>=0&&a<W&&b>=0&&b<H&&gray[b*W+a]<threshold){hit++;break;}}
+    }
+    return hit/n;
+  }
+  const choices=[],verticalCache=new Map();
+  for(const hg of hgrids){
+    const hs=hg.lines,first=hs[0],last=hs.at(-1);
+    const lo=Math.max(0,Math.floor(first.b-Math.abs(first.s)*W/2-2)),hi=Math.min(H-1,Math.ceil(last.b+Math.abs(last.s)*W/2+2));
+    const bandsize=Math.max(12,H*.04), bandKey=Math.round(lo/bandsize)+':'+Math.round(hi/bandsize);
+    let vertical=verticalCache.get(bandKey);
+    if(!vertical){vertical=lineCandidates(true,lo,hi,(last.b-first.b)*.58);verticalCache.set(bandKey,vertical);}
+    for(const vg of pickGrids(vertical,12,W,.5,2.0)){
+      const vs=vg.lines;
+      const p=hs.map(h=>vs.map(v=>intersection(h,v)));
+      if(p.some(rs=>rs.some(pt=>pt.x<-1||pt.y<-1||pt.x>=W+1||pt.y>=H+1)))continue;
+      const hv=hs.map((_,i)=>segmentCoverage(p[i][0],p[i].at(-1)));
+      const vv=vs.map((_,i)=>segmentCoverage(p[0][i],p.at(-1)[i]));
+      if(hv.some(x=>x<.46)||vv.some(x=>x<.47))continue;
+      const fit=(hv.reduce((s,n)=>s+n)/hv.length+vv.reduce((s,n)=>s+n)/vv.length)/2;
+      if(fit<.82)continue;
+      choices.push({p,fit,hg,vg});
+    }
+    if(choices.length&&choices[0].fit>.98)break;
+  }
+  if(!choices.length)return null;
+  choices.sort((a,b)=>b.fit-a.fit);const best=choices[0],n=best.p.map(line=>line.map(p=>({x:p.x*sx,y:p.y*sy})));
+  if(choices.some(c=>c!==best&&c.fit>best.fit-.02&&
+     Math.abs(c.p[1][1].x-best.p[1][1].x)>best.vg.pitch*.48))return null;
+  const lerp=(p,q,t)=>({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t});
+  const rects=[];
+  for(let c=1;c<=12;c++)for(let r=1;r<=8;r++){
+    const tl=n[r][c],tr=n[r][c+1],bl=n[r+1][c],br=n[r+1][c+1];
+    for(let j=0;j<2;j++){
+      // At most 1–3 pixels of a printed or shaded edge need exclusion. Thin characters keep their white margin.
+      const fy=.042,fx=.035, ya=j/2+fy, yb=(j+1)/2-fy;
+      const lt=lerp(tl,bl,ya),rt=lerp(tr,br,ya),lb=lerp(tl,bl,yb),rb=lerp(tr,br,yb);
+      const quad=[lerp(lt,rt,fx),lerp(lt,rt,1-fx),lerp(lb,rb,1-fx),lerp(lb,rb,fx)];
+      const x=Math.floor(Math.min(...quad.map(p=>p.x))),y=Math.floor(Math.min(...quad.map(p=>p.y))),right=Math.ceil(Math.max(...quad.map(p=>p.x))),bottom=Math.ceil(Math.max(...quad.map(p=>p.y)));
+      rects.push({w:'ABCDEFGH'[r-1]+c,band:j?'lower':'upper',quad,x,y,width:right-x,height:bottom-y});
+    }
+  }
+  const corners=[n[0][0],n[0][13],n[9][13],n[9][0]];
+  return {source:'dual-lines',width:iw,height:ih,rects,quad:corners,nodes:n,
+    rectifiedWidth:Math.round(Math.hypot(corners[1].x-corners[0].x,corners[1].y-corners[0].y)),
+    rectifiedHeight:Math.round(Math.hypot(corners[3].x-corners[0].x,corners[3].y-corners[0].y))};
+}
+function dualHasTwoTextLines(image,grid){
+  // Two distinct text tracks per row are independent evidence of dual-band reporting.
+  // A short heading row alone can also occur on a conventional single-reading plate.
+  const {width,height,data}=image||{},channels=data?.length/(width*height);
+  if(!grid?.nodes||grid.nodes.length!==10||grid.nodes.some(row=>row.length!==14)||![1,3,4].includes(channels))return false;
+  const n=grid.nodes,lerp=(p,q,t)=>({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t});
+  let pairedWells=0;const pairedRows=new Set();
+  function signalAt(p) {
+    const x=Math.max(0,Math.min(width-1,Math.round(p.x))),y=Math.max(0,Math.min(height-1,Math.round(p.y))),i=(y*width+x)*channels;
+    return channels===1?data[i]:(77*data[i]+150*data[i+1]+29*data[i+2])>>8;
+  }
+  for(let r=1;r<=8;r++)for(let c=1;c<=12;c++){
+    const power=[];
+    for(let iy=0;iy<25;iy++){
+      const v=(iy+.5)/25,left=lerp(n[r][c],n[r+1][c],v),right=lerp(n[r][c+1],n[r+1][c+1],v);
+      let prev=signalAt(lerp(left,right,.13)),sum=0;
+      for(let ix=1;ix<=38;ix++){
+        const cur=signalAt(lerp(left,right,.13+ix*.74/38));sum+=Math.max(0,Math.abs(cur-prev)-30);prev=cur;
+      }
+      power.push(sum);
+    }
+    const top=Math.max(...power.slice(3,9)),bottom=Math.max(...power.slice(16,22));
+    // Within one printed value, the darkest glyph band is generally in the middle of the cell.
+    const gap=Math.min(...power.slice(10,15));
+    if(top>=130&&bottom>=130&&gap<.38*Math.min(top,bottom)){pairedWells++;pairedRows.add(r);}
+  }
+  return pairedWells>=4&&pairedRows.size>=3;
+}
+
+async function prepareAI(file){
+  if(!file)return;
+  stopScan();const epoch=scanState.epoch;
+  $('aiRetry').hidden=$('aiSwitch').hidden=true;
+  $('scanApply').disabled=true;$('scanReview').hidden=true;$('scanPreview').hidden=true;
+  $('scanErr').textContent='';$('scanStatus').textContent='Preparando la vista previa…';
+  if(location.protocol==='file:'){$('scanStatus').textContent='Abre el aplicativo en línea para subir imágenes.';return;}
+  try{
+    if(file.size>32*1024*1024)throw Error('La foto supera 32 MB. Recorta la tabla del lector.');
+    const img=$('scanImg'),url=URL.createObjectURL(file);scanState.url=url;img.src=url;await img.decode();
+    if(epoch!==scanState.epoch)return;
+    const fit=Math.min(1,2400/Math.max(img.naturalHeight,img.naturalWidth));
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*fit));canvas.height=Math.max(1,Math.round(img.naturalHeight*fit));
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+    const grid=detectDualGeometry(pixels);
+    let view=canvas;
+    if(grid&&dualHasTwoTextLines(pixels,grid)){
+      const xs=grid.quad.map(p=>p.x),ys=grid.quad.map(p=>p.y);
+      const width=Math.max(...xs)-Math.min(...xs),height=Math.max(...ys)-Math.min(...ys);
+      const x=Math.max(0,Math.floor(Math.min(...xs)-.06*width)),y=Math.max(0,Math.floor(Math.min(...ys)-.22*height));
+      const endX=Math.min(canvas.width,Math.ceil(Math.max(...xs)+.13*width)),endY=Math.min(canvas.height,Math.ceil(Math.max(...ys)+.06*height));
+      view=document.createElement('canvas');view.width=endX-x;view.height=endY-y;
+      view.getContext('2d').drawImage(canvas,x,y,view.width,view.height,0,0,view.width,view.height);
+      scanState.aiRects=new Map(grid.rects.map(r=>[r.w+r.band,{...r,x:r.x-x,y:r.y-y}]));
+    }
+    const blob=await new Promise(resolve=>view.toBlob(resolve,'image/png'));
+    if(epoch!==scanState.epoch)return;
+    if(!blob)throw Error('No se pudo preparar la foto.');
+    const send=blob.size<=5*1024*1024?blob:await new Promise(resolve=>view.toBlob(resolve,'image/jpeg',.9));
+    if(epoch!==scanState.epoch)return;
+    if(!send||send.size>5*1024*1024)throw Error('Recorta la tabla para que la imagen enviada sea menor de 5 MB.');
+    URL.revokeObjectURL(url);scanState.url=URL.createObjectURL(send);img.src=scanState.url;
+    scanState.aiBlob=send;scanState.rawCanvas=view;scanState.originalTall=canvas.height>canvas.width;
+    if(view!==canvas){scanState.originalBlob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.92));if(epoch!==scanState.epoch)return;if(scanState.originalBlob?.size>5*1024*1024)scanState.originalBlob=null;}
+    $('scanPreview').hidden=false;
+    await submitImage();
+  }catch(err){if(epoch===scanState.epoch){$('scanStatus').textContent='';$('scanErr').textContent=err.message||'No se pudo abrir la foto.';}}
+}
+function acceptAI(data){
+  $('aiSwitch').hidden=true;$('scanErr').textContent='';
+  if(data.report!=='unknown'&&assayFamily()!=='manual'&&data.report!==assayFamily()){
+    $('scanStatus').textContent='El informe indica '+(data.report==='igm'?'IgM':'NS1')+'. La ficha abierta corresponde a otro ensayo. Comprueba la etiqueta en la foto.';
+    $('aiSwitch').textContent=(scanState.mobileCapture?'Cambiar ensayo a ':'Revisar en la ficha ')+(data.report==='igm'?'IgM':'NS1');
+    $('aiSwitch').hidden=false;return;
+  }
+  if(data.layout||data.flags?.length){
+    $('scanStatus').textContent='GPT no pudo confirmar los encabezados de la placa. Envía una foto más nítida con las filas, columnas y longitudes de onda visibles.';
+    $('scanReview').hidden=true;$('scanApply').disabled=true;return;
+  }
+  const band=(c,position,value)=>{
+    const reason=c.reason||(value===null?'Lectura ilegible':c.uncertain?'Cotejar con el informe':'');
+    return {od:value??'',ambiguous:Boolean(reason),conflict:Boolean(c.reason),reason,rect:scanState.aiRects?.get(c.w+position)};
+  };
+  if(data.format==='codes'){
+    const assigned=new Set(data.codes.map(row=>row.w).filter(Boolean));
+    const free=addresses.filter(w=>!controlAt(w)&&!item(w).id&&!assigned.has(w));
+    const hasReading=w=>Boolean(item(w).od||hasBandRecord(w));
+    const available=[...free.filter(hasReading),...free.filter(w=>!hasReading(w))];
+    const candidates=data.codes.map(row=>{
+      const w=row.w||available.shift()||'';
+      const reason=!w?'Sin pocillo disponible':row.uncertain?'Verificar código en el original':!row.w?'Distribución por columnas':(controlAt(w)||item(w).id)?'Verificar el pocillo ocupado':'';
+      return {w,id:row.id,od:'',reason,ambiguous:row.uncertain||!w||Boolean(row.w&&(controlAt(w)||item(w).id))};
+    });
+    showCandidates(candidates,'Códigos de muestra');return;
+  }
+  if(data.format==='dual'){
+    showDualReview(data.wells.map(c=>({w:c.w,top:band(c,'upper',c.top),bottom:band(c,'lower',c.bottom)})),{order:data.order==='unknown'?null:data.order});
+  }else{
+    const readings=data.wells.map(c=>({...band(c,'upper',c.top),w:c.w,id:'',readingOnly:true}));
+    for(const row of readings)if(units(row.od)===0&&!controlAt(row.w)&&!item(row.w).id){row.ambiguous=true;row.reason=row.reason||'Cero sin muestra asignada';}
+    showCandidates(readings,'Lecturas por pocillo');
+  }
+}
+function comparePlateReads(first,second,third){
+  const reads=third?[first,second,third]:[first,second];
+  const known=values=>values.filter(v=>v&&v!=='unknown');
+  const repeat=values=>values.find((v,i)=>values.indexOf(v)<i);
+  const agreedFormat=repeat(reads.map(r=>r.format).filter(f=>f==='single'||f==='dual'));
+  const format=agreedFormat||first.format,dual=format==='dual',layout=!agreedFormat;
+  const matching=reads.filter(r=>r.format===format);
+  const reports=known(reads.map(r=>r.report)),orders=known(matching.map(r=>r.order));
+  const agreedReport=repeat(reports),agreedOrder=dual?repeat(orders):null;
+  const report=agreedReport||(new Set(reports).size===1?reports[0]:'unknown');
+  const order=agreedOrder||(new Set(orders).size===1?orders[0]:'unknown');
+  const flags=[];
+  if(layout)flags.push('Formato de lectura pendiente.');
+  if(!agreedReport&&new Set(reports).size>1)flags.push('Ensayo impreso sin confirmar.');
+  if(dual&&!agreedOrder&&(third||new Set(orders).size>1))flags.push('Orden de las bandas sin confirmar.');
+  const sources=reads.map(r=>new Map(r.wells.map(c=>[c.w,c]))),wells=[],differences=[];
+  function describe(cell,r){
+    if(!cell)return 'Sin lectura';
+    return (r.format==='dual'?[cell.top,cell.bottom]:[cell.top]).map(v=>v??'Ilegible').join(' / ');
+  }
+  for(const w of addresses){
+    const cells=sources.map(source=>source.get(w));
+    if(!cells.some(Boolean))continue;
+    const usable=cells.filter((c,i)=>{
+      const r=reads[i];
+      if(!c||c.uncertain||r.format!==format||!validReading(c.top)||(dual&&!validReading(c.bottom)))return false;
+      if(agreedReport&&r.report!=='unknown'&&r.report!==agreedReport)return false;
+      return !(dual&&agreedOrder&&r.order!=='unknown'&&r.order!==agreedOrder);
+    });
+    const confirmed=!flags.length&&usable.find((c,i)=>usable.slice(0,i).some(v=>
+      sameReading(v.top,c.top)&&(!dual||sameReading(v.bottom,c.bottom))));
+    if(confirmed){wells.push({w,top:confirmed.top,bottom:dual?confirmed.bottom:null,uncertain:false,reason:''});continue;}
+    const labels=cells.map((c,i)=>describe(c,reads[i]));
+    differences.push({w,original:labels[0],checked:labels[1],reread:labels[2]});
+    wells.push({w,top:null,bottom:null,uncertain:true,reason:'Lectura sin confirmar en la foto original.'});
+  }
+  return {layout,format,order,report,agreedReport,agreedOrder,wells,differences,flags,reread:Boolean(third)};
+}
+function controlsInPhoto(wells){
+  const shown=new Set(wells.map(c=>c.w));
+  const hasNS1negative=assayFamily()==='ns1'&&run().map.some(w=>kindOf(controlAt(w))==='CN'&&shown.has(w));
+  return run().map.filter(w=>!hasNS1negative||kindOf(controlAt(w))!=='CN'||shown.has(w));
+}
+function showComparison(data){
+  const panel=$('scanCheck');panel.hidden=false;
+  const diffs=data.differences,missing=controlsInPhoto(data.wells).filter(w=>!data.wells.some(c=>c.w===w));
+  $('scanCheckSummary').textContent=(data.reread?'Foto releída por GPT':'Foto cotejada por GPT')+' · '+(data.wells.length-diffs.length)+' de '+data.wells.length+' pocillos confirmados.';
+  $('scanCheckNote').textContent=[...data.flags,diffs.length?'Las lecturas sin confirmar quedan en blanco.':'',missing.length?'Controles sin lectura en la foto: '+missing.join(', ')+'.':''].filter(Boolean).join(' ');
+  $('scanCheckDetails').hidden=!diffs.length;$('scanCheckDetails').open=Boolean(diffs.length&&diffs.length<=8);
+  $('scanCheckDiffs').innerHTML=diffs.map(d=>'<tr><th scope="row">'+esc(d.w)+'</th><td>'+esc(d.original)+'</td><td>'+esc(d.checked)+'</td><td>'+esc(d.reread||'—')+'</td></tr>').join('');
+}
+async function obtainIndependentRead(resolve=false){
+  const capture=scanState.mobileCapture,source=scanState.originalBlob||scanState.aiBlob,signal=scanState.aiAbort.signal;
+  let body=capture?null:source;
+  if(resolve||scanState.originalTall||$('scanImg').naturalHeight>$('scanImg').naturalWidth){
+    const img=new Image(),url=URL.createObjectURL(source);
+    try{
+      img.src=url;await img.decode();
+      const tall=img.naturalHeight>img.naturalWidth;
+      if(tall||resolve){
+        const canvas=document.createElement('canvas');canvas.width=tall?img.naturalHeight:img.naturalWidth;canvas.height=tall?img.naturalWidth:img.naturalHeight;
+        const ctx=canvas.getContext('2d');ctx.translate(canvas.width/2,canvas.height/2);
+        ctx.rotate(tall?(resolve?-Math.PI/2:Math.PI/2):Math.PI);
+        ctx.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);
+        const rotated=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));
+        if(rotated&&rotated.size<=5*1024*1024){
+          if(capture)body=rotated;
+          else{body=new FormData();body.append('original',source,'original');body.append('rotated',rotated,'giro.jpg');}
+        }
+      }
+    }finally{URL.revokeObjectURL(url);}
+  }
+  const action=resolve?'releer':'cotejar';
+  const res=await fetch((capture?'/api/capturas/'+capture.id:'/api/lecturas')+'/'+action,{
+    method:'POST',credentials:'same-origin',signal,body,headers:body instanceof Blob?{'content-type':body.type}:{}
+  });
+  const second=await res.json().catch(()=>null);
+  if(res.status===422)return {format:'unreadable',report:'unknown',order:'unknown',wells:[]};
+  if(!res.ok||!Array.isArray(second?.wells))throw Error(second?.error||'No se completó el cotejo de la foto. Vuelve a intentarlo.');
+  return second;
+}
+
+async function submitImage(){
+  if(!scanState.aiBlob||scanState.working||scanState.aiResult)return;
+  const epoch=scanState.epoch,ac=new AbortController();scanState.aiAbort=ac;scanState.working=true;
+  $('aiRetry').hidden=true;$('scanApply').disabled=true;$('scanStatus').textContent='Leyendo la imagen…';$('scanErr').textContent='';
+  try{
+    if(!scanState.firstRead){
+    const res=await fetch('/api/lecturas',{method:'POST',credentials:'same-origin',headers:{'Content-Type':scanState.aiBlob.type},body:scanState.aiBlob,signal:ac.signal});
+    const data=await res.json().catch(()=>null);
+    if(epoch!==scanState.epoch)return;
+    if(!res.ok||!data||!(data.format==='codes'?Array.isArray(data.codes):Array.isArray(data.wells)))throw Error(data?.error||'No se recibió la lectura. Vuelve a abrir el aplicativo en línea.');
+    scanState.firstRead=data;
+    }
+    const first=scanState.firstRead;
+    let data=first;
+    if(first.format!=='codes'){
+      $('scanStatus').textContent='Cotejando los pocillos con la foto original…';
+      const second=scanState.secondRead||await obtainIndependentRead();
+      if(epoch!==scanState.epoch)return;
+      scanState.secondRead=second;data=comparePlateReads(first,second);
+      if(data.layout||data.flags.length||data.differences.length||(data.format==='dual'&&!data.agreedOrder)){
+        $('scanStatus').textContent='GPT está releyendo la foto original para confirmar el formato y los pocillos…';
+        const third=await obtainIndependentRead(true);
+        if(epoch!==scanState.epoch)return;
+        data=comparePlateReads(first,second,third);
+      }
+      showComparison(data);
+    }
+    scanState.working=false;scanState.aiResult=data;acceptAI(data);
+  }catch(err){
+    if(epoch!==scanState.epoch)return;
+    scanState.aiResult=null;$('scanStatus').textContent='';$('scanErr').textContent=err.message||'No se pudo leer la imagen.';$('aiRetry').hidden=false;
+  }finally{if(epoch===scanState.epoch){scanState.working=false;scanState.aiAbort=null;}}
+}
+$('aiRetry').onclick=submitImage;
+$('aiSwitch').onclick=()=>{
+  const data=scanState.aiResult;if(!data||!['ns1','igm'].includes(data.report))return;
+  if(scanState.mobileCapture){
+    const job=scanState.mobileCapture;$('scanDialog').close();window.dispatchEvent(new CustomEvent('captura-cambiar',{detail:{...job,report:data.report,result:{...job.result,report:data.report}}}));return;
+  }
+  S.key=data.report;renderAll();$('scanKit').textContent='Ficha de destino · '+profile().kit;acceptAI(data);
+};
+$('uploadImage').onclick=()=>{
+  if(location.protocol==='file:'){showScan('image');return;}
+  $('scanFile').value='';$('scanFile').click();
+};
+$('scanFile').onchange=e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  showScan('image');prepareAI(file);
+};
+$('scanDialog').onclose=()=>{stopScan();$('scanImg').removeAttribute('src');$('scanFile').value='';};
+$('scanDialog').addEventListener('paste',e=>{
+  const f=Array.from(e.clipboardData?.items||[]).find(x=>x.kind==='file'&&x.type.startsWith('image/'));
+  if(f&&!scanState.fromStored&&location.protocol!=='file:'){e.preventDefault();prepareAI(f.getAsFile());}
+});
+$('scanZoom').onclick=()=>{const zoom=$('scanImg').classList.toggle('zoom');$('scanZoom').textContent=zoom?'Reducir imagen':'Ampliar imagen';};
+$('scanImg').onclick=()=>$('scanZoom').click();
+$('scanDialog').addEventListener('cancel',e=>{if($('scanForm').inert)e.preventDefault();});
+$('scanForm').onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    if(scanState.dual&&!scanState.dualOrder)throw Error('Elige el orden del informe.');
+    const selected=scanState.suggestions.filter(r=>r.take);
+    const capture=scanState.mobileCapture;
+    if(capture&&(capture.kit!==S.key||(capture.number&&run().meta.number.trim()&&capture.number!==run().meta.number.trim())))throw Error('Verifica el ensayo y el número de ficha de la captura.');
+    if($('scanForm').inert)return;
+    if(scanState.aiResult?.layout||scanState.aiResult?.flags?.length)throw Error('Falta confirmar el formato o los encabezados en la foto.');
+    if((capture||scanState.aiBlob)&&scanState.firstRead?.format!=='codes'&&!scanState.aiResult?.differences)throw Error('Espera a que termine el cotejo de la foto.');
+    const changes=scanState.dual?planDualImport(selected,scanState.dualMethod):planScan(selected);
+    let applied;
+    if(capture){
+      $('scanForm').inert=true;
+      const res=await fetch('/api/capturas/'+capture.id+'/aplicada',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kit:capture.kit,revision:capture.revision||0,automatic:scanState.autoTransfer===true})});
+      applied=await res.json();if(!res.ok||applied.status!=='applied')throw Error(applied.error||'Vuelve a revisar la captura desde la bandeja.');
+    }
+    Object.assign(run(),changes);
+    if(capture&&capture.number&&!run().meta.number.trim())run().meta.number=capture.number;
+    $('scanDialog').close();if(capture){renderAll();window.dispatchEvent(new CustomEvent('captura-aplicada',{detail:applied}));}else renderData();$('batchmsg').className='notice';$('batchmsg').textContent=selected.length+' pocillos aplicados a la ficha.';
+  }catch(err){$('scanErr').textContent=err.message;}finally{$('scanForm').inert=false;}
+};
+
+// Dual-channel review operates on physical well addresses. A single-channel result is handed
+// to the existing atomic importer only after the operator selects a transfer method.
+const dualMethods={'450':'DO a 450 nm','620':'DO a 620 nm','difference':'DO 450 − DO 620'};
+function dualDecimalDifference(a,b){
+  const x=units(a),y=units(b);
+  if(x===null||y===null)return '';
+  const digits=s=>(String(s).replace(',','.').split('.')[1]||'').length;
+  const value=((x-y)/scale).toFixed(Math.max(digits(a),digits(b)));
+  // Match the same numeric limits as the worksheet, including signed DO.
+  return units(value)===null?'':value;
+}
+function dualDatum(value){
+  const obj=typeof value==='object'&&value?value:{od:value};
+  return {...obj,od:String(obj.od??'').trim(),ambiguous:Boolean(obj.ambiguous||obj.weak),edited:false};
+}
+function dualCandidate(pair,order){
+  const top=dualDatum(pair.top),bottom=dualDatum(pair.bottom);
+  const a=order==='620/450'?bottom:top,b=order==='620/450'?top:bottom;
+  const rect=pair.rect || (top.rect&&bottom.rect?{
+    x:Math.min(top.rect.x,bottom.rect.x),y:Math.min(top.rect.y,bottom.rect.y),
+    width:Math.max(top.rect.x+top.rect.width,bottom.rect.x+bottom.rect.width)-Math.min(top.rect.x,bottom.rect.x),
+    height:Math.max(top.rect.y+top.rect.height,bottom.rect.y+bottom.rect.height)-Math.min(top.rect.y,bottom.rect.y)
+  }:null);
+  return {w:pair.w,sourceWell:pair.w,id:item(pair.w).id,readingOnly:true,od:'',take:false,topBand:top,bottomBand:bottom,bands:{'450':a,'620':b},thumb:sourceCrop(rect)};
+}
+function dualRecalculate(r,method){
+  const a=r.bands['450'],b=r.bands['620'];
+  r.od=method==='difference'?dualDecimalDifference(a.od,b.od):(r.bands[method]?.od||'');
+  const needed=method==='difference'||method==='raw'?[['450',a],['620',b]]:method?[[method,r.bands[method]]]:[];
+  r.reason=needed.flatMap(([band,v])=>{
+    if(!validReading(v.od))return [band+' nm: falta una DO válida'];
+    if(!v.edited&&v.ambiguous)return [band+' nm: '+(v.reason||'cotejar lectura')];
+    return [];
+  }).join(' · ');
+  const zeroPair=units(a.od)===0&&units(b.od)===0;
+  const unassigned=!controlAt(r.w)&&!r.id.trim();
+  if(!r.reason&&zeroPair&&unassigned&&!r.topBand.conflict&&!r.bottomBand.conflict)r.reason='0 / 0 sin muestra asignada';
+  if(!r.reason&&method==='difference'&&units(r.od)!==null&&units(r.od)<0)r.reason='Diferencia negativa. Verificar en el original.';
+  if(!r.reason&&method&&method!=='raw'&&!r.od)r.reason=method==='difference'&&(boundOf(a.od)||boundOf(b.od))?'Una banda está fuera de escala. Guarda ambas bandas o selecciona una lectura directa.':'DO fuera del formato admitido';
+  r.ambiguous=Boolean(r.reason);
+  r.take=Boolean(method&&!r.ambiguous&&canUseDual(r,method));
+}
+function canUseDual(r,method){
+  if(method==='raw'){
+    return ['450','620'].every(k=>validReading(r.bands[k].od));
+  }
+  return Object.hasOwn(dualMethods,method)&&validReading(r.od);
+}
+function resetDualReview(){
+  $('dualOrderChoice').disabled=false;
+  scanState.dual=false;scanState.dualMethod='';scanState.dualOrder='';
+  const pane=$('dualPane');
+  if(pane){pane.hidden=true;$('dualMethod').value='';$('dualOrderChoice').value='';$('dualShowZero').checked=false;$('dualRows').innerHTML='';}
+  $('scanReview')?.classList?.remove('reviewDual');
+}
+function dualRowFields(r){
+  return ['450','620'].map(k=>'<td><input aria-label="'+(scanState.dualOrder?'DO '+k:(k==='450'?'Lectura superior':'Lectura inferior'))+' '+esc(r.w)+'" data-band="'+k+'" inputmode="decimal" maxlength="14" value="'+esc(r.bands[k].od)+'"></td>').join('');
+}
+const wellOptionLists=new Map();
+function destinationOptions(w){
+  if(!wellOptionLists.has(w))wellOptionLists.set(w,addresses.map(a=>'<option'+(a===w?' selected':'')+'>'+a+'</option>').join(''));
+  return wellOptionLists.get(w);
+}
+function renderDualRows(){
+  $('dualRows').innerHTML=scanState.suggestions.map((r,i)=>{
+    const note=scanNote(r),lock=!canUseDual(r,scanState.dualMethod);
+    const label=controlAt(r.w)?(r.controlLabel??labelAt(r.w)):r.id;
+    return '<tr data-dual-row="'+i+'"><td><input aria-label="Usar '+esc(r.w)+'" type="checkbox" data-choose '+(r.take?'checked ':'')+(lock?'disabled':'')+'></td><td><select data-dest aria-label="Pocillo de destino '+esc(r.sourceWell)+'">'+destinationOptions(r.w)+'</select></td>'+dualRowFields(r)+
+      '<td><output data-out>'+esc(r.od||(scanState.dualMethod==='raw'?'Ambas bandas':'—'))+'</output></td><td><input aria-label="Código '+esc(r.w)+'" data-dual-id maxlength="32" placeholder="'+esc(controlAt(r.w)?'Control':'Opcional')+'" value="'+esc(label)+'"><small class="repeatLabel" data-repeat="'+i+'"></small></td><td>'+
+      (r.thumb?'<img class="scanThumb" src="'+r.thumb+'" alt="Lecturas originales de '+esc(r.sourceWell)+'">':'—')+(r.sourceWell!==r.w?'<small class="sourceWell">Origen '+esc(r.sourceWell)+'</small>':'')+'</td><td data-dual-note>'+esc(note)+'</td></tr>';
+  }).join('');
+  scanCount();filterDualRows();
+}
+function filterDualRows(){
+  const isZero=r=>!r.topBand.conflict&&!r.bottomBand.conflict&&units(r.topBand.od)===0&&units(r.bottomBand.od)===0&&!controlAt(r.w)&&!r.id.trim();
+  const zeroCount=scanState.suggestions.filter(isZero).length;
+  $('dualZeroCount').textContent=' ('+zeroCount+')';
+  for(const tr of $('dualRows').querySelectorAll('tr')){
+    const r=scanState.suggestions[Number(tr.dataset.dualRow)];
+    tr.hidden=(!$('dualShowZero').checked&&isZero(r))||($('scanOnly').checked&&r.take);
+  }
+}
+function showDualReview(pairs,{order}={}){
+  if(order!=null&&order!==''&&order!=='450/620'&&order!=='620/450')throw Error('Indica la longitud de onda de la primera y de la segunda lectura.');
+  const seen=new Set();
+  for(const pair of pairs){
+    if(!addresses.includes(pair.w)||seen.has(pair.w))throw Error('La tabla de dos lecturas tiene un pocillo repetido o sin dirección.');
+    seen.add(pair.w);
+  }
+  const list=pairs.map(pair=>dualCandidate(pair,order));
+  for(const band of ['450','620']){
+    const flagged=annotateReadingAnomalies(list.map(r=>({...r.bands[band],w:r.w})),run().map,false);
+    flagged.forEach((f,i)=>Object.assign(list[i].bands[band],{ambiguous:Boolean(f.ambiguous),reason:f.reason}));
+  }
+  scanState.dual=true;scanState.suggestions=list;
+  $('scanOnly').checked=false;$('scanErr').textContent='';
+  $('scanReview').hidden=false;$('scanReview').classList.add('reviewDual');$('dualPane').hidden=false;$('dualShowZero').checked=false;
+
+  changeDualOrder(order||'');
+}
+function changeDualOrder(order){
+  scanState.dualOrder=order;scanState.dualMethod=order?'raw':'';$('dualMethod').value=scanState.dualMethod;$('dualMethod').disabled=!order;
+  $('dualOrderChoice').value=order;
+  $('dualHeading1').textContent=order?'450 nm':'Superior';$('dualHeading2').textContent=order?'620 nm':'Inferior';
+  $('scanStatus').textContent='Dos lecturas por pocillo · '+scanState.suggestions.length+' pocillos. '+(order?'Puedes editar el pocillo, el código y las dos lecturas aquí. Elige una DO ahora o más adelante.':'Coteja las etiquetas del informe y selecciona el orden de las longitudes de onda.');
+  for(const r of scanState.suggestions){
+    r.bands=order==='620/450'?{'450':r.bottomBand,'620':r.topBand}:{'450':r.topBand,'620':r.bottomBand};
+    dualRecalculate(r,scanState.dualMethod);
+  }
+  renderDualRows();
+}
+$('dualOrderChoice').onchange=e=>changeDualOrder(e.target.value);
+$('dualShowZero').onchange=filterDualRows;
+function selectDualMethod(method){
+  scanState.dualMethod=scanState.dualOrder?method:'';
+  $('dualMethod').value=scanState.dualMethod;
+  for(const r of scanState.suggestions)dualRecalculate(r,scanState.dualMethod);
+  renderDualRows();
+}
+$('dualMethod').onchange=e=>selectDualMethod(e.target.value);
+$('dualRows').oninput=e=>{
+  const tr=e.target.closest('[data-dual-row]');if(!tr)return;
+  const r=scanState.suggestions[Number(tr.dataset.dualRow)],k=e.target.dataset.band;
+  if(e.target.hasAttribute('data-choose'))r.take=e.target.checked;
+  else if(e.target.hasAttribute('data-dual-id')){
+    if(controlAt(r.w)){if(e.target.value===labelAt(r.w))delete r.controlLabel;else r.controlLabel=e.target.value;}
+    else{r.id=e.target.value;r.idEdited=true;}
+    dualRecalculate(r,scanState.dualMethod);
+  }
+  else if(k){r.bands[k].od=e.target.value.trim();r.bands[k].edited=true;dualRecalculate(r,scanState.dualMethod);}
+  else return;
+  const choice=tr.querySelector('[data-choose]');choice.checked=r.take;choice.disabled=!canUseDual(r,scanState.dualMethod);
+  tr.querySelector('[data-out]').textContent=r.od||(scanState.dualMethod==='raw'?'Ambas bandas':'—');tr.querySelector('[data-dual-note]').textContent=scanNote(r);
+  scanCount();
+};
+
+// Target coordinates must stay unique. Swapping destinations retains the source crop and its readings.
+function changeDualDestination(r,destination){
+  const dest=wellToken(destination.trim());
+  if(!addresses.includes(dest))throw Error('El pocillo debe estar entre A1 y H12.');
+  if(dest===r.w)return '';
+  const old=r.w,other=scanState.suggestions.find(x=>x.w===dest);
+  const moves=other?[[r,dest],[other,old]]:[[r,dest]];
+  for(const [row,w] of moves){
+    if((row.idEdited||scanState.fromStored)&&row.id.trim()&&controlAt(w))throw Error(w+' es un control. Borra el código editado antes de mover esta lectura.');
+    if(row.controlLabel!==undefined)throw Error('Aplica primero el cambio de rótulo del control o restablece su rótulo original.');
+  }
+  for(const [row,w] of moves){
+    row.w=w;if(!row.idEdited)row.id=item(scanState.fromStored?row.sourceWell:w).id;
+    dualRecalculate(row,scanState.dualMethod);
+  }
+  return (other?'Destinos intercambiados entre '+old+' y '+dest+'.':'La lectura se aplicará en '+dest+'.')+((controlAt(old)||controlAt(dest))?' Los controles conservan las posiciones del mapa.':'');
+}
+$('dualRows').onchange=e=>{
+  if(!e.target.hasAttribute('data-dest'))return;
+  const row=scanState.suggestions[Number(e.target.closest('tr').dataset.dualRow)];
+  try{
+    const msg=changeDualDestination(row,e.target.value);
+    $('scanErr').textContent='';if(msg)$('scanStatus').textContent=msg;
+  }catch(err){$('scanErr').textContent=err.message;}
+  renderDualRows();
+};
+function normalizeSavedBands(source){
+  if(source===undefined||source===null)return {};
+  if(typeof source!=='object'||Array.isArray(source))throw Error('Mapa de bandas inválido.');
+  const clean={};
+  for(const [w,r] of Object.entries(source)){
+    if(!addresses.includes(w)||!r||typeof r!=='object')throw Error('Pocillo inválido en las bandas.');
+    const a=String(r.a??'').trim(),b=String(r.b??'').trim(),method=r.method??'';
+    if((a&&!validReading(a))||(b&&!validReading(b))||(method!==''&&!Object.hasOwn(dualMethods,method)))throw Error('Lectura de banda no válida en '+w+'.');
+    if(!a&&!b)continue;
+    if(method&& !transferredBandValue({a,b,method}))throw Error('Falta la banda seleccionada en '+w+'.');
+    clean[w]={a,b,method,...(r.recorded===true?{recorded:true}:{})};
+  }
+  return clean;
+}
+function transferredBandValue(v){
+  return v.method==='450'?v.a:v.method==='620'?v.b:v.method==='difference'?dualDecimalDifference(v.a,v.b):'';
+}
+function sameStoredBands(prior,a,b){return prior&&sameReading(prior.a,a)&&sameReading(prior.b,b);}
+function planDualImport(selected,method){
+  if(!selected.length)throw Error('Marca al menos un pocillo.');
+  if(method!=='raw'&&!Object.hasOwn(dualMethods,method))throw Error('Elige cómo guardar las lecturas.');
+  const wells={...run().wells},bandsByWell={...run().bandsByWell},labels=run().labels.slice(),seen=new Set();
+  if(scanState.fromStored){
+    const sources=new Set(selected.map(r=>r.sourceWell));
+    for(const row of selected){
+      if(row.sourceWell===row.w)continue;
+      if(!sources.has(row.w)&&(hasBandRecord(row.w)||item(row.w).id||item(row.w).od))
+        throw Error('El destino '+row.w+' tiene datos. Incluye también su fila para intercambiar las lecturas.');
+      delete wells[row.sourceWell];delete bandsByWell[row.sourceWell];
+    }
+  }
+  for(const row of selected){
+    const w=row.w;
+    if(!addresses.includes(w)||seen.has(w))throw Error('Dos filas apuntan al mismo pocillo. Revisa '+w+'.');
+    seen.add(w);
+    if(!canUseDual(row,method))throw Error('Revisa las lecturas de '+w+'.');
+    const read=k=>{const v=row.bands[k].od;if(v&&!validReading(v))throw Error('Corrige o deja en blanco la lectura de '+k+' nm en '+w+'.');return v;};
+    const previousWell=scanState.fromStored?row.sourceWell:w;
+    const a=read('450'),b=read('620'),prior=run().bandsByWell[previousWell];
+    const same=sameStoredBands(prior,a,b);
+    const raw=method==='raw',savedMethod=raw?(same?prior.method:''):method;
+    const id=controlAt(w)?'':(row.idEdited?row.id.trim():item(previousWell).id);
+    if(id)checkCode(id);
+    if(controlAt(w)&&row.controlLabel!==undefined)labels[run().map.indexOf(w)]=row.controlLabel.trim();
+    const od=raw?(same?item(previousWell).od:''):row.od;
+    bandsByWell[w]={a,b,method:savedMethod,recorded:true};
+    if(id||od)wells[w]={id,od};else delete wells[w];
+  }
+  const changes=withInternalControls({wells,bandsByWell,labels});
+  checkLabels(changes.labels,{...profile(),controls:changes.roles||activeRoles()},Object.values(changes.wells).map(v=>v.id));
+  return changes;
+}
+function displayBandOrigin(w){
+  const box=$('wellBands'),v=run().bandsByWell[w];
+  box.hidden=!v;
+  if(!v){box.textContent='';return;}
+  const val=transferredBandValue(v), current=item(w).od;
+  let history='Transferencia de estas bandas pendiente.';
+  if(v.method){
+    history='Última transferencia desde estas bandas: '+dualMethods[v.method]+' = '+doText(val)+'.';
+    if(!sameReading(current,val))history+=' DO actual del pocillo: '+(doText(current)||'sin lectura')+'.';
+  }else if(current)history+=' DO actual del pocillo: '+doText(current)+'.';
+  box.textContent='450 nm: '+(doText(v.a)||'sin lectura')+' · 620 nm: '+(doText(v.b)||'sin lectura')+'. '+history;
+}
+function storedBandPairs(){
+  const saved=normalizeSavedBands(run().bandsByWell);
+  return addresses.filter(w=>saved[w]).map(w=>({w,top:saved[w].a,bottom:saved[w].b}));
+}
+function reviewStoredBands(){
+  const pairs=storedBandPairs();if(!pairs.length)return;
+  showScan('stored');scanState.fromStored=true;showDualReview(pairs,{order:'450/620'});
+  $('dualOrderChoice').disabled=true;
+  $('scanStatus').textContent=pairs.length+' pocillos con bandas guardadas. Puedes editar las lecturas o elegir la DO de trabajo.';
+}
+let restoreFailed=false;
+try{restore();}catch{restoreFailed=true;}
+renderAll();
+if(restoreFailed){$('batchmsg').className='error';$('batchmsg').textContent='No se pudo recuperar la ficha guardada. Se muestra un formulario vacío.';}
+</script>
+<!-- kit-module -->
+<!-- capture-module -->
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "elisa-placas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/validate-artifact.mjs"
+  }
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123b40"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/placa-elisa-v1.ico"><link rel="manifest" href="/captura.webmanifest" crossorigin="use-credentials"><link rel="apple-touch-icon" href="/captura-icon.png"><title>Captura Placas ELISA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f3;color:#18373c;font:16px/1.5 system-ui,sans-serif}header{background:#123b40;color:white}header div,main{max-width:600px;margin:auto;padding:16px 18px}header div{display:flex;align-items:center;gap:12px}header img{width:40px;height:40px;border-radius:50%;background:white}header span{display:block;color:#c4ded9;font-size:.82rem}h1,h2,p{margin:0}h1{font-size:1.8rem;letter-spacing:-.045em}h2{font-size:1.1rem}main{padding-bottom:40px}.sub{margin:3px 0 16px;color:#46625f}.card{background:white;border:1px solid #c9d9d6;border-radius:14px;padding:18px;margin:12px 0}label{display:block;font-weight:650;margin-bottom:12px}label small{font-weight:400}input,select,button{font:inherit}select,input:not([type=file]){display:block;width:100%;padding:10px 12px;border:1px solid #9bb5b0;border-radius:7px;color:inherit;background:white;margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #a3bfba;border-radius:8px;padding:10px 15px;min-height:44px;font-weight:650;background:white;color:#154e4b;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #237de0;outline-offset:3px}.primary{background:#006b65;color:white;border-color:#006b65}.send{width:100%;margin-top:12px}.primary:disabled{opacity:.45;cursor:default}.preview{display:block;width:100%;max-height:280px;object-fit:contain;background:#f3f6f5;border-radius:7px;margin:12px 0}.tip,.muted{color:#486460;font-size:.9rem}.tip{margin:10px 0 2px}.status:not(:empty){margin-top:10px;padding:10px 12px;border-radius:6px;background:#e6f4ef}.error:not(:empty){margin-top:8px;color:#973e2d}ul{list-style:none;padding:0;margin:0}li{padding:12px 0;border-bottom:1px solid #dce6e3}li:last-child{border:0;padding-bottom:0}li strong,li small{display:block}li small{color:#42615c}li button{margin-top:4px}a{color:#006b65}fieldset{border:0;padding:0;margin:0;min-width:0}[hidden]{display:none!important}
+[hidden]{display:none!important}.installLine{margin:2px 0 14px}.installLine button{color:#00685f;border:0;background:transparent;padding:4px 0;font-weight:650;text-decoration:underline}.installLine p{font-size:.9rem;margin:5px 0;color:#395651}button:disabled{opacity:.55}
+
+.installGuide{width:min(92vw,410px);padding:20px;border:1px solid #bfd0cd;border-radius:14px;color:#18373c}.installGuide::backdrop{background:#102f3590}.installGuide h2{font-size:1.25rem}.installGuide p{margin:10px 0}.installGuide .primary,.installGuide a{display:inline-block;text-align:center;text-decoration:none;padding:10px 14px;border-radius:8px}.installGuide a{background:#00685f;color:white;font-weight:650}.installGuide footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.installGuide input{font-size:.86rem;width:100%}.installGuide [role=status]:empty{display:none}
+</style></head><body>
+<header><div><img src="/captura-icon.png" alt=""><div style="display:block;padding:0;margin:0"><strong>Placas ELISA</strong><span>Metaxénicas y zoonosis</span></div></div></header>
+<main><h1>Captura del lector</h1><p class="sub">Elige el ensayo y toma la foto. Al aceptarla en la cámara, se enviará a la computadora.</p><div id="installLine" class="installLine"><button type="button" id="install" aria-haspopup="dialog">Agregar a mi pantalla de inicio</button></div>
+<dialog id="installGuide" class="installGuide" aria-labelledby="installTitle">
+<h2 id="installTitle">Agregar Captura ELISA al inicio</h2>
+<p id="installHelp"></p>
+<a id="openChrome" hidden>Abrir en Chrome</a>
+<p id="installSteps"></p>
+<button type="button" class="primary" id="installNative" hidden>Instalar Captura ELISA</button>
+<footer><button type="button" id="copyPhoneLink">Copiar enlace</button><button type="button" id="closeInstall">Volver a la captura</button></footer>
+<p id="installStatus" role="status"></p><input id="manualLink" aria-label="Enlace de Captura ELISA" readonly hidden>
+</dialog>
+<form class="card" id="sendForm"><fieldset id="entry"><label>Ensayo o kit<select id="kit" required><option value="">Selecciona el ensayo</option><option value="igm">Dengue IgM · Vircell</option><option value="ns1">Dengue NS1 · Meril</option></select></label>
+<label>N.º de ficha <small>(opcional)</small><input id="number" maxlength="40" autocomplete="off"></label>
+<label>Si el informe tiene dos bandas<select id="method"><option value="">Elegir la DO en la computadora</option><option value="450">DO a 450 nm</option><option value="620">DO a 620 nm</option><option value="difference">DO 450 − DO 620</option></select></label>
+<div class="actions"><button type="button" class="primary" id="snap" disabled>Tomar foto y enviar</button><button type="button" id="pick">Elegir de galería</button></div>
+<input hidden id="camera" type="file" accept="image/*" capture="environment"><input hidden id="album" type="file" accept="image/*">
+<p class="tip">Encuadra la tabla completa, incluidos los encabezados y las longitudes de onda.</p>
+<img class="preview" id="preview" alt="Foto que se enviará a la computadora" hidden><button class="primary send" id="send" hidden disabled>Enviar a la computadora</button></fieldset>
+<p class="status" id="status" role="status"></p><p class="error" id="error" role="alert"></p></form>
+<section class="card"><h2>Mis envíos recientes</h2><p class="muted" id="historyNote" role="status">Buscando envíos…</p><ul id="history"></ul><details id="archived" hidden><summary>Descartadas</summary><ul id="discardList"></ul></details></section>
+<a href="/">Abrir hoja de trabajo</a></main>
+<!-- capture-actions -->
+<script>
+'use strict';
+const el=id=>document.getElementById(id), api='/api/capturas';
+const names=new Map([['igm','Dengue IgM'],['ns1','Dengue NS1']]);
+const states={received:'Recibida',starting:'Iniciando lectura',processing:'Procesando',ready:'Lista para revisar en la computadora',failed:'Lectura pendiente de reintento',applied:'Aplicada a una ficha'};
+let cameraPhoto=false,preparedFor=null,installPrompt=null;
+let photo=null,photoId='',previewURL='',sequence=0,busy=false,refreshing=false,latest=[],editVersion=0;
+const captureAddress=new URL('/celular',location.origin);
+const standalone=window.matchMedia('(display-mode: standalone)');
+let installing=false,installed=standalone.matches||navigator.standalone===true;
+function updateInstall(){
+ el('installLine').hidden=installed;
+ el('install').textContent=installPrompt?'Instalar Captura ELISA':'Agregar a mi pantalla de inicio';
+ el('installNative').hidden=!installPrompt;
+}
+function showInstallGuide(){
+ const agent=navigator.userAgent||'',android=/Android/i.test(agent);
+ const ios=/iPhone|iPad|iPod/i.test(agent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ el('openChrome').hidden=!android;
+ if(android){
+  el('openChrome').href='intent://'+captureAddress.host+captureAddress.pathname+'#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(captureAddress.href)+';end';
+  el('installHelp').textContent='Si ves una × arriba a la izquierda, abre esta página en el navegador Chrome.';
+  el('installSteps').textContent='En Chrome, toca ⋮ y elige «Instalar y crear acceso directo» o «Agregar a la pantalla principal». Confirma en la siguiente pantalla.';
+ }else if(ios){
+  el('installHelp').textContent='Abre esta página en Safari y toca Compartir.';
+  el('installSteps').textContent='Elige «Agregar a inicio». Activa «Abrir como app web» si aparece y toca «Agregar».';
+ }else{
+  el('installHelp').textContent='Abre el enlace de Captura ELISA en el navegador de tu celular.';
+  el('installSteps').textContent='En Android, usa el menú ⋮ de Chrome. En iPhone, usa Compartir en Safari y elige «Agregar a inicio».';
+ }
+ el('manualLink').hidden=true;el('installStatus').textContent='';
+ if(!el('installGuide').open)el('installGuide').showModal();
+}
+async function installOrGuide(){
+ if(installing)return;
+ const offer=installPrompt;
+ if(!offer){showInstallGuide();return;}
+ installing=true;installPrompt=null;updateInstall();
+ try{
+  await offer.prompt();const choice=await offer.userChoice;
+  if(choice.outcome==='accepted'){
+   if(el('installGuide').open)el('installGuide').close();
+  }else if(!installed)showInstallGuide();
+ }catch{if(!installed)showInstallGuide();}
+ finally{installing=false;}
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;updateInstall();});
+window.addEventListener('appinstalled',()=>{
+ installed=true;installPrompt=null;updateInstall();
+ if(el('installGuide').open)el('installGuide').close();
+});
+el('install').onclick=el('installNative').onclick=installOrGuide;
+el('openChrome').onclick=()=>{el('installStatus').textContent='Si sigues en esta pantalla, toca «Copiar enlace» y pégalo en Chrome.';};
+el('closeInstall').onclick=()=>el('installGuide').close();
+el('copyPhoneLink').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(captureAddress.href);
+  el('installStatus').textContent='Enlace copiado. Pégalo en la barra de direcciones de tu navegador.';
+ }catch{
+  const field=el('manualLink');field.hidden=false;field.value=captureAddress.href;field.focus();field.select();
+  el('installStatus').textContent='Mantén presionado el enlace para copiarlo.';
+ }
+};
+updateInstall();
+if('serviceWorker' in navigator&&window.isSecureContext){
+ navigator.serviceWorker.register('/celular-sw.js',{scope:'/celular'}).catch(()=>{});
+}
+function error(text){el('error').textContent=text;}
+async function request(path,opts={}){
+ const res=await fetch(path,{...opts,credentials:'same-origin',cache:'no-store'});
+ const body=await res.json().catch(()=>null);
+ if(!res.ok||!body)throw Error(body?.error||'Revisa la conexión y vuelve a abrir la captura con tu cuenta.');
+ return body;
+}
+const actions=createCaptureActions({request,choices:()=>names,updated:job=>{editVersion++;latest=job.status==='hidden'?latest.filter(j=>j.id!==job.id):latest.map(j=>j.id===job.id?job:j);render();},notice:m=>{el('status').textContent=m;error('');}});
+function render(){
+ el('history').replaceChildren(); el('historyNote').textContent=latest.length?'':'Todavía no hay envíos.';
+ const discarded=latest.filter(r=>r.status==='discarded'),oldOpen=el('archived').open;el('archived').hidden=!discarded.length;el('archived').open=oldOpen;el('discardList').replaceChildren();
+ for(const row of [...latest.filter(r=>r.status!=='discarded').slice(0,10),...discarded]){
+  const li=document.createElement('li'),title=document.createElement('strong'),line=document.createElement('small');
+  title.textContent=(names.get(row.kit)||'Kit registrado')+(row.number?' · Ficha '+row.number:'');
+  line.textContent=new Date(row.created).toLocaleString('es-PE',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+(states[row.status]||'Descartada');
+  li.append(title,line);if(row.status==='failed'&&row.message){const why=document.createElement('small');why.textContent=row.message;li.append(why);}
+  el(row.status==='discarded'?'discardList':'history').append(li);
+  const tools=document.createElement('div');tools.className='capButtons';li.append(tools);
+  function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;tools.append(b);b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){error(e.message);}finally{b.disabled=false;}};return b;}
+  if(!['applied','discarded'].includes(row.status))button('Cambiar ensayo',()=>actions.edit(row.id));
+  if(row.status!=='applied')button(row.status==='discarded'?'Recuperar':'× Descartar',()=>actions.archive(row));
+  if(['applied','discarded'].includes(row.status)){
+   const b=button('×',()=>actions.hide(row));b.className='capHide';b.title='Quitar de la bandeja';b.setAttribute('aria-label',b.title+': '+title.textContent+' · '+line.textContent);
+  }
+  if(row.status==='failed'){
+   const again=document.createElement('button');again.textContent='Reintentar lectura';li.append(again);
+   again.onclick=async()=>{again.disabled=true;try{const r=await request(api+'/'+row.id+'/reintentar',{method:'POST'});if(r.message)error(r.message);else error('');await refresh();}catch(e){error(e.message);again.disabled=false;}};
+  }
+ }
+}
+async function refresh(){
+ if(refreshing||document.hidden)return;
+ refreshing=true;
+ try{
+  const start=editVersion,rows=await request(api);if(start!==editVersion)return;latest=rows;render();
+  const active=rows.filter(r=>['received','starting','processing'].includes(r.status)).slice(0,6);
+  const changes=await Promise.allSettled(active.map(r=>request(api+'/'+r.id+'/actualizar',{method:'POST'})));
+  if(start!==editVersion)return;
+  for(const r of changes){if(r.status==='fulfilled'){const i=rows.findIndex(j=>j.id===r.value.id);if(i>=0)rows[i]=r.value;}}
+  if(active.length){latest=rows.filter(j=>j.status!=='hidden');render();}
+ }catch(e){el('historyNote').textContent=e.message;}finally{refreshing=false;}
+}
+function clearPreview(){
+ if(previewURL)URL.revokeObjectURL(previewURL);previewURL='';el('preview').removeAttribute('src');el('preview').hidden=true;
+}
+function update(){
+ el('snap').disabled=busy||!el('kit').value;
+ el('send').disabled=busy||!photo||!el('kit').value;el('send').hidden=!photo||busy;
+}
+async function choose(file,fromCamera){
+ if(!file||busy)return;
+ cameraPhoto=fromCamera;preparedFor=null;
+ if(fromCamera&&!el('kit').value){error('Selecciona el ensayo antes de tomar la foto.');return;}
+ const destination=fromCamera?{kit:el('kit').value,ficha:el('number').value.trim(),method:el('method').value}:null;
+ if(fromCamera)el('entry').disabled=true;
+ const token=++sequence;clearPreview();photo=null;photoId='';update();error('');el('status').textContent='Preparando foto…';
+ const url=URL.createObjectURL(file);
+ try {
+  if(file.size>40*1024*1024)throw Error('La foto supera 40 MB. Recorta la tabla o toma otra foto.');
+  const img=new Image();img.src=url;await img.decode();
+  const scale=Math.min(1,2600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  const jpeg=q=>new Promise(resolve=>c.toBlob(resolve,'image/jpeg',q));let blob=await jpeg(.95);
+  if(blob?.size>5*1024*1024)blob=await jpeg(.84);
+  if(!blob||blob.size>5*1024*1024)throw Error('Recorta la imagen alrededor de la tabla y vuelve a elegirla.');
+  if(sequence!==token)return;
+  photo=blob;photoId=crypto.randomUUID();previewURL=URL.createObjectURL(blob);el('preview').src=previewURL;el('preview').hidden=false;
+  if(fromCamera){preparedFor=destination;await sendPhoto();}
+  else el('status').textContent='Comprueba que los números se lean y pulsa Enviar.';
+ }catch(e){if(sequence===token){el('status').textContent='';error(e.name==='EncodingError'?'No se pudo abrir esta foto. Elige una imagen JPG o PNG.':e.message);}}finally{URL.revokeObjectURL(url);if(sequence===token&&!busy)el('entry').disabled=false;update();}
+}
+el('snap').onclick=()=>el('camera').click();el('pick').onclick=()=>el('album').click();
+for(const id of ['camera','album'])el(id).onchange=e=>{choose(e.target.files?.[0],id==='camera');e.target.value='';};
+el('kit').onchange=()=>{el('method').value='';if(photo&&preparedFor){el('kit').value=preparedFor.kit;el('method').value=preparedFor.method;error('Reintenta el envío al destino original o elige una foto nueva para cambiar el ensayo.');}update();};
+el('method').onchange=()=>{if(photo&&preparedFor)el('method').value=preparedFor.method;};
+el('number').onchange=()=>{if(photo&&preparedFor)el('number').value=preparedFor.ficha;};
+el('sendForm').onsubmit=e=>{e.preventDefault();sendPhoto();};
+async function sendPhoto(){
+ if(!photo||busy||!el('kit').value)return;
+ busy=true;el('entry').disabled=true;error('');el('status').textContent='Enviando… espera la confirmación antes de cerrar.';
+ try{
+  preparedFor??={kit:el('kit').value,ficha:el('number').value.trim(),method:el('method').value};
+  const params=new URLSearchParams(preparedFor);if(cameraPhoto)params.set('auto','1');
+  const row=await request(api+'/'+photoId+'?'+params,{method:'PUT',headers:{'content-type':photo.type},body:photo});
+  photo=null;preparedFor=null;clearPreview();
+  el('status').textContent=row.status==='ready'?'Foto recibida. La lectura ya está lista en la computadora.':row.status==='failed'?'La foto quedó guardada. Puedes reintentar la lectura desde Mis envíos.':'Foto recibida. Ya puedes cerrar el celular y revisar la lectura arriba.';
+  if(row.message)error(row.message); await refresh();
+ }catch(e){el('status').textContent='No se confirmó el envío. Conserva esta foto y vuelve a pulsar Enviar.';error(e.message);if(preparedFor){el('kit').value=preparedFor.kit;el('number').value=preparedFor.ficha;}}
+ finally{busy=false;el('entry').disabled=false;update();}
+}
+(async()=>{try{const kits=await request('/api/kits');for(const k of kits){const key='kit-'+k.id,name=[k.kit,k.ref,k.lot].filter(Boolean).join(' · ');el('kit').add(new Option(name,key));names.set(key,name);}if(latest.length)render();}catch{}})();
+refresh();setInterval(refresh,8500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('online',refresh);
+</script></body></html>

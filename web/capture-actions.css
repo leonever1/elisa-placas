@@ -1,0 +1,6 @@
+.captureEdit{box-sizing:border-box;width:min(94vw,420px);max-height:90vh;overflow:auto;border:1px solid #bdcfca;border-radius:14px;color:#18373c;padding:22px;box-shadow:0 14px 54px #142e3433}.captureEdit::backdrop{background:#163a4266}.captureEdit h2{margin:0 0 8px}.captureEdit p{margin:8px 0 12px}.captureEdit img{display:block;width:100%;max-height:35vh;object-fit:contain;margin:8px 0}.captureEdit select{width:100%;margin:4px 0 12px}.captureEdit [role=alert]{color:#97382c}.captureEdit .actions,.capButtons{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.captureEdit .actions{justify-content:flex-end}.capButtons .capRemove{color:#84382e;font-weight:600}.capActionsNote:empty{display:none}
+
+.captureCheck{margin:12px 0;padding:10px 14px;background:#edf5f3;border-left:3px solid #39847b;border-radius:5px}.captureCheck p:empty{display:none}.captureCheck details{margin:6px 0}.captureCheck .tablewrap{max-height:190px;overflow:auto}.captureCheck td,.captureCheck th{text-align:left}
+.capButtons .capHide{display:inline-grid;place-items:center;min-width:40px;min-height:40px;padding:0 8px;font:500 1.45rem/1 system-ui,sans-serif;color:#6c4540}
+.capButtons .capHide:hover,.capButtons .capHide:focus-visible{color:#872e25;border-color:#b37a73;background:#fcf0ed}
+@media(pointer:coarse){.capButtons .capHide{min-width:44px;min-height:44px}}
